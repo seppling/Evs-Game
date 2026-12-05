@@ -4,3 +4,4 @@ test-results
 playwright-report
 art-src/
 .superpowers/
+__pycache__/

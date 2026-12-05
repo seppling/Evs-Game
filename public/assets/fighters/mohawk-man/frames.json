@@ -1,0 +1,1927 @@
+{
+  "fighter": "mohawk-man",
+  "note": "rect is where the frame was cut from its sheet, before scaling by scale. groundY is that sheet row's floor line, measured down from the top of the saved image.",
+  "frames": {
+    "reference-front": {
+      "file": "reference-front.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "REFERENCE (FRONT)",
+      "rect": [
+        46,
+        97,
+        190,
+        261
+      ],
+      "scale": 0.8435,
+      "size": [
+        160,
+        220
+      ],
+      "groundY": 216
+    },
+    "reference-side": {
+      "file": "reference-side.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "REFERENCE (SIDE)",
+      "rect": [
+        250,
+        92,
+        87,
+        266
+      ],
+      "scale": 0.8435,
+      "size": [
+        73,
+        224
+      ],
+      "groundY": 220
+    },
+    "reference-back": {
+      "file": "reference-back.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "REFERENCE (BACK)",
+      "rect": [
+        366,
+        93,
+        158,
+        264
+      ],
+      "scale": 0.8435,
+      "size": [
+        133,
+        223
+      ],
+      "groundY": 219
+    },
+    "intro_01": {
+      "file": "intro_01.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "INTRO 1",
+      "rect": [
+        574,
+        92,
+        180,
+        266
+      ],
+      "scale": 0.8435,
+      "size": [
+        152,
+        224
+      ],
+      "groundY": 220
+    },
+    "intro_02": {
+      "file": "intro_02.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "INTRO 2",
+      "rect": [
+        769,
+        60,
+        167,
+        298
+      ],
+      "scale": 0.8435,
+      "size": [
+        141,
+        251
+      ],
+      "groundY": 247
+    },
+    "intro_03": {
+      "file": "intro_03.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "INTRO 3",
+      "rect": [
+        935,
+        64,
+        166,
+        293
+      ],
+      "scale": 0.8435,
+      "size": [
+        140,
+        247
+      ],
+      "groundY": 244
+    },
+    "intro_04": {
+      "file": "intro_04.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "INTRO 4",
+      "rect": [
+        1106,
+        83,
+        124,
+        274
+      ],
+      "scale": 0.8435,
+      "size": [
+        105,
+        231
+      ],
+      "groundY": 228
+    },
+    "win_01": {
+      "file": "win_01.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "VICTORY 1",
+      "rect": [
+        1284,
+        91,
+        195,
+        267
+      ],
+      "scale": 0.8435,
+      "size": [
+        164,
+        225
+      ],
+      "groundY": 221
+    },
+    "win_02": {
+      "file": "win_02.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "VICTORY 2",
+      "rect": [
+        1482,
+        92,
+        182,
+        266
+      ],
+      "scale": 0.8435,
+      "size": [
+        154,
+        224
+      ],
+      "groundY": 220
+    },
+    "win_03": {
+      "file": "win_03.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "VICTORY 3",
+      "rect": [
+        1682,
+        67,
+        215,
+        289
+      ],
+      "scale": 0.8435,
+      "size": [
+        181,
+        244
+      ],
+      "groundY": 241
+    },
+    "lose_01": {
+      "file": "lose_01.png",
+      "sheet": "1-reference-intro-win-lose.png",
+      "sheetLabel": "LOSE 1",
+      "rect": [
+        1960,
+        109,
+        168,
+        248
+      ],
+      "scale": 0.8435,
+      "size": [
+        142,
+        209
+      ],
+      "groundY": 206
+    },
+    "idle_01": {
+      "file": "idle_01.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "IDLE 1",
+      "rect": [
+        18,
+        72,
+        148,
+        225
+      ],
+      "scale": 1.0,
+      "size": [
+        148,
+        225
+      ],
+      "groundY": 214
+    },
+    "idle_02": {
+      "file": "idle_02.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "IDLE 2",
+      "rect": [
+        162,
+        72,
+        140,
+        225
+      ],
+      "scale": 1.0,
+      "size": [
+        140,
+        225
+      ],
+      "groundY": 214
+    },
+    "idle_03": {
+      "file": "idle_03.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "IDLE 3",
+      "rect": [
+        298,
+        71,
+        149,
+        226
+      ],
+      "scale": 1.0,
+      "size": [
+        149,
+        226
+      ],
+      "groundY": 215
+    },
+    "walk_01": {
+      "file": "walk_01.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "WALK 1",
+      "rect": [
+        470,
+        80,
+        154,
+        212
+      ],
+      "scale": 1.0,
+      "size": [
+        154,
+        212
+      ],
+      "groundY": 206
+    },
+    "walk_02": {
+      "file": "walk_02.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "WALK 2",
+      "rect": [
+        609,
+        78,
+        146,
+        213
+      ],
+      "scale": 1.0,
+      "size": [
+        146,
+        213
+      ],
+      "groundY": 208
+    },
+    "walk_03": {
+      "file": "walk_03.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "WALK 3",
+      "rect": [
+        743,
+        76,
+        135,
+        219
+      ],
+      "scale": 1.0,
+      "size": [
+        135,
+        219
+      ],
+      "groundY": 210
+    },
+    "walk_04": {
+      "file": "walk_04.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "WALK 4",
+      "rect": [
+        873,
+        74,
+        145,
+        220
+      ],
+      "scale": 1.0,
+      "size": [
+        145,
+        220
+      ],
+      "groundY": 212
+    },
+    "crouch_01": {
+      "file": "crouch_01.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "CROUCH 1",
+      "rect": [
+        1051,
+        120,
+        133,
+        167
+      ],
+      "scale": 1.0,
+      "size": [
+        133,
+        167
+      ],
+      "groundY": 166
+    },
+    "crouch_02": {
+      "file": "crouch_02.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "CROUCH 2",
+      "rect": [
+        1192,
+        126,
+        150,
+        163
+      ],
+      "scale": 1.0,
+      "size": [
+        150,
+        163
+      ],
+      "groundY": 160
+    },
+    "jump_01": {
+      "file": "jump_01.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "JUMP 1",
+      "rect": [
+        1383,
+        94,
+        150,
+        192
+      ],
+      "scale": 1.0,
+      "size": [
+        150,
+        192
+      ],
+      "groundY": 192
+    },
+    "jump_02": {
+      "file": "jump_02.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "JUMP 2",
+      "rect": [
+        1554,
+        67,
+        113,
+        170
+      ],
+      "scale": 1.0,
+      "size": [
+        113,
+        170
+      ],
+      "groundY": 219
+    },
+    "jump_03": {
+      "file": "jump_03.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "JUMP 3",
+      "rect": [
+        1693,
+        89,
+        124,
+        189
+      ],
+      "scale": 1.0,
+      "size": [
+        124,
+        189
+      ],
+      "groundY": 197
+    },
+    "jump-flip_01": {
+      "file": "jump-flip_01.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "JUMP FLIP 1",
+      "rect": [
+        1873,
+        109,
+        133,
+        126
+      ],
+      "scale": 1.0,
+      "size": [
+        133,
+        126
+      ],
+      "groundY": 177
+    },
+    "jump-flip_02": {
+      "file": "jump-flip_02.png",
+      "sheet": "2-idle-walk-crouch-jump.png",
+      "sheetLabel": "JUMP FLIP 2",
+      "rect": [
+        2020,
+        105,
+        137,
+        164
+      ],
+      "scale": 1.0,
+      "size": [
+        137,
+        164
+      ],
+      "groundY": 181
+    },
+    "stand-light-punch_01": {
+      "file": "stand-light-punch_01.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING PUNCH 1",
+      "rect": [
+        19,
+        73,
+        178,
+        223
+      ],
+      "scale": 1.0068,
+      "size": [
+        179,
+        225
+      ],
+      "groundY": 219
+    },
+    "stand-light-punch_02": {
+      "file": "stand-light-punch_02.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING PUNCH 2",
+      "rect": [
+        207,
+        80,
+        160,
+        215
+      ],
+      "scale": 1.0068,
+      "size": [
+        161,
+        216
+      ],
+      "groundY": 212
+    },
+    "stand-light-punch_03": {
+      "file": "stand-light-punch_03.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING PUNCH 3",
+      "rect": [
+        380,
+        83,
+        169,
+        212
+      ],
+      "scale": 1.0068,
+      "size": [
+        170,
+        213
+      ],
+      "groundY": 209
+    },
+    "stand-light-punch_04": {
+      "file": "stand-light-punch_04.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING PUNCH 4",
+      "rect": [
+        555,
+        84,
+        202,
+        211
+      ],
+      "scale": 1.0068,
+      "size": [
+        203,
+        212
+      ],
+      "groundY": 208
+    },
+    "stand-medium-punch_01": {
+      "file": "stand-medium-punch_01.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING STRONG PUNCH 1",
+      "rect": [
+        795,
+        73,
+        191,
+        223
+      ],
+      "scale": 1.0068,
+      "size": [
+        192,
+        225
+      ],
+      "groundY": 219
+    },
+    "stand-medium-punch_02": {
+      "file": "stand-medium-punch_02.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING STRONG PUNCH 2",
+      "rect": [
+        997,
+        82,
+        194,
+        213
+      ],
+      "scale": 1.0068,
+      "size": [
+        195,
+        214
+      ],
+      "groundY": 210
+    },
+    "stand-medium-punch_03": {
+      "file": "stand-medium-punch_03.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING STRONG PUNCH 3",
+      "rect": [
+        1204,
+        84,
+        241,
+        211
+      ],
+      "scale": 1.0068,
+      "size": [
+        243,
+        212
+      ],
+      "groundY": 208
+    },
+    "stand-heavy-punch_01": {
+      "file": "stand-heavy-punch_01.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING CHOP 1",
+      "rect": [
+        1510,
+        73,
+        193,
+        222
+      ],
+      "scale": 1.0068,
+      "size": [
+        194,
+        224
+      ],
+      "groundY": 219
+    },
+    "stand-heavy-punch_02": {
+      "file": "stand-heavy-punch_02.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING CHOP 2",
+      "rect": [
+        1719,
+        73,
+        195,
+        222
+      ],
+      "scale": 1.0068,
+      "size": [
+        196,
+        224
+      ],
+      "groundY": 219
+    },
+    "stand-heavy-punch_03": {
+      "file": "stand-heavy-punch_03.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING CHOP 3",
+      "rect": [
+        1926,
+        80,
+        234,
+        215
+      ],
+      "scale": 1.0068,
+      "size": [
+        236,
+        216
+      ],
+      "groundY": 212
+    },
+    "stand-light-kick_01": {
+      "file": "stand-light-kick_01.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING KICK 1",
+      "rect": [
+        18,
+        442,
+        188,
+        224
+      ],
+      "scale": 1.0068,
+      "size": [
+        189,
+        226
+      ],
+      "groundY": 223
+    },
+    "stand-light-kick_02": {
+      "file": "stand-light-kick_02.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING KICK 2",
+      "rect": [
+        224,
+        443,
+        127,
+        222
+      ],
+      "scale": 1.0068,
+      "size": [
+        128,
+        224
+      ],
+      "groundY": 222
+    },
+    "stand-light-kick_03": {
+      "file": "stand-light-kick_03.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING KICK 3",
+      "rect": [
+        393,
+        441,
+        164,
+        225
+      ],
+      "scale": 1.0068,
+      "size": [
+        165,
+        227
+      ],
+      "groundY": 224
+    },
+    "stand-light-kick_04": {
+      "file": "stand-light-kick_04.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING KICK 4",
+      "rect": [
+        567,
+        442,
+        189,
+        224
+      ],
+      "scale": 1.0068,
+      "size": [
+        190,
+        226
+      ],
+      "groundY": 223
+    },
+    "stand-medium-kick_01": {
+      "file": "stand-medium-kick_01.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING STRONG KICK 1",
+      "rect": [
+        804,
+        442,
+        186,
+        224
+      ],
+      "scale": 1.0068,
+      "size": [
+        187,
+        226
+      ],
+      "groundY": 223
+    },
+    "stand-medium-kick_02": {
+      "file": "stand-medium-kick_02.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING STRONG KICK 2",
+      "rect": [
+        1024,
+        443,
+        155,
+        223
+      ],
+      "scale": 1.0068,
+      "size": [
+        156,
+        225
+      ],
+      "groundY": 222
+    },
+    "stand-medium-kick_03": {
+      "file": "stand-medium-kick_03.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "STANDING STRONG KICK 3",
+      "rect": [
+        1220,
+        444,
+        233,
+        222
+      ],
+      "scale": 1.0068,
+      "size": [
+        235,
+        224
+      ],
+      "groundY": 220
+    },
+    "stand-heavy-kick_01": {
+      "file": "stand-heavy-kick_01.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "ROUNDHOUSE KICK 1",
+      "rect": [
+        1515,
+        443,
+        182,
+        223
+      ],
+      "scale": 1.0068,
+      "size": [
+        183,
+        225
+      ],
+      "groundY": 222
+    },
+    "stand-heavy-kick_02": {
+      "file": "stand-heavy-kick_02.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "ROUNDHOUSE KICK 2",
+      "rect": [
+        1748,
+        443,
+        134,
+        223
+      ],
+      "scale": 1.0068,
+      "size": [
+        135,
+        225
+      ],
+      "groundY": 222
+    },
+    "stand-heavy-kick_03": {
+      "file": "stand-heavy-kick_03.png",
+      "sheet": "3-standing-attacks.png",
+      "sheetLabel": "ROUNDHOUSE KICK 3",
+      "rect": [
+        1939,
+        447,
+        221,
+        219
+      ],
+      "scale": 1.0068,
+      "size": [
+        223,
+        220
+      ],
+      "groundY": 217
+    },
+    "jump-punch_01": {
+      "file": "jump-punch_01.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING PUNCH 1",
+      "rect": [
+        57,
+        74,
+        146,
+        216
+      ],
+      "scale": 1.0231,
+      "size": [
+        149,
+        221
+      ],
+      "groundY": 216
+    },
+    "jump-punch_02": {
+      "file": "jump-punch_02.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING PUNCH 2",
+      "rect": [
+        264,
+        82,
+        152,
+        211
+      ],
+      "scale": 1.0231,
+      "size": [
+        156,
+        216
+      ],
+      "groundY": 208
+    },
+    "jump-punch_03": {
+      "file": "jump-punch_03.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING PUNCH 3",
+      "rect": [
+        485,
+        72,
+        204,
+        206
+      ],
+      "scale": 1.0231,
+      "size": [
+        209,
+        211
+      ],
+      "groundY": 218
+    },
+    "jump-kick_01": {
+      "file": "jump-kick_01.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING KICK 1",
+      "rect": [
+        756,
+        75,
+        134,
+        214
+      ],
+      "scale": 1.0231,
+      "size": [
+        137,
+        219
+      ],
+      "groundY": 215
+    },
+    "jump-kick_02": {
+      "file": "jump-kick_02.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING KICK 2",
+      "rect": [
+        944,
+        84,
+        220,
+        173
+      ],
+      "scale": 1.0231,
+      "size": [
+        225,
+        177
+      ],
+      "groundY": 206
+    },
+    "jump-kick_03": {
+      "file": "jump-kick_03.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING KICK 3",
+      "rect": [
+        1186,
+        83,
+        237,
+        181
+      ],
+      "scale": 1.0231,
+      "size": [
+        242,
+        185
+      ],
+      "groundY": 207
+    },
+    "jump-heavy-kick_01": {
+      "file": "jump-heavy-kick_01.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING STRONG KICK 1",
+      "rect": [
+        1489,
+        75,
+        134,
+        212
+      ],
+      "scale": 1.0231,
+      "size": [
+        137,
+        217
+      ],
+      "groundY": 215
+    },
+    "jump-heavy-kick_02": {
+      "file": "jump-heavy-kick_02.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING STRONG KICK 2",
+      "rect": [
+        1693,
+        84,
+        156,
+        212
+      ],
+      "scale": 1.0231,
+      "size": [
+        160,
+        217
+      ],
+      "groundY": 206
+    },
+    "jump-heavy-kick_03": {
+      "file": "jump-heavy-kick_03.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING STRONG KICK 3",
+      "rect": [
+        1933,
+        79,
+        215,
+        220
+      ],
+      "scale": 1.0231,
+      "size": [
+        220,
+        225
+      ],
+      "groundY": 211
+    },
+    "jump-heavy-punch_01": {
+      "file": "jump-heavy-punch_01.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING CHOP 1",
+      "rect": [
+        93,
+        438,
+        118,
+        213
+      ],
+      "scale": 1.0231,
+      "size": [
+        121,
+        218
+      ],
+      "groundY": 228
+    },
+    "jump-heavy-punch_02": {
+      "file": "jump-heavy-punch_02.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "JUMPING CHOP 2",
+      "rect": [
+        315,
+        462,
+        176,
+        196
+      ],
+      "scale": 1.0231,
+      "size": [
+        180,
+        201
+      ],
+      "groundY": 204
+    },
+    "throw_01": {
+      "file": "throw_01.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "THROW START 1-2, THROW EXECUTE 3-4, THROW END 5 1",
+      "rect": [
+        594,
+        449,
+        227,
+        217
+      ],
+      "scale": 1.0231,
+      "size": [
+        232,
+        222
+      ],
+      "groundY": 217
+    },
+    "throw_02": {
+      "file": "throw_02.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "THROW START 1-2, THROW EXECUTE 3-4, THROW END 5 2",
+      "rect": [
+        850,
+        451,
+        247,
+        215
+      ],
+      "scale": 1.0231,
+      "size": [
+        253,
+        220
+      ],
+      "groundY": 215
+    },
+    "throw_03": {
+      "file": "throw_03.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "THROW START 1-2, THROW EXECUTE 3-4, THROW END 5 3",
+      "rect": [
+        1211,
+        450,
+        220,
+        216
+      ],
+      "scale": 1.0231,
+      "size": [
+        225,
+        221
+      ],
+      "groundY": 216
+    },
+    "throw_04": {
+      "file": "throw_04.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "THROW START 1-2, THROW EXECUTE 3-4, THROW END 5 4",
+      "rect": [
+        1479,
+        449,
+        249,
+        217
+      ],
+      "scale": 1.0231,
+      "size": [
+        255,
+        222
+      ],
+      "groundY": 217
+    },
+    "throw_05": {
+      "file": "throw_05.png",
+      "sheet": "4-jumping-attacks-throw.png",
+      "sheetLabel": "THROW START 1-2, THROW EXECUTE 3-4, THROW END 5 5",
+      "rect": [
+        1873,
+        446,
+        215,
+        220
+      ],
+      "scale": 1.0231,
+      "size": [
+        220,
+        225
+      ],
+      "groundY": 220
+    },
+    "crouch-light-punch_01": {
+      "file": "crouch-light-punch_01.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING PUNCH 1",
+      "rect": [
+        99,
+        84,
+        206,
+        215
+      ],
+      "scale": 0.7536,
+      "size": [
+        155,
+        162
+      ],
+      "groundY": 160
+    },
+    "crouch-light-punch_02": {
+      "file": "crouch-light-punch_02.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING PUNCH 2",
+      "rect": [
+        408,
+        79,
+        219,
+        220
+      ],
+      "scale": 0.7536,
+      "size": [
+        165,
+        166
+      ],
+      "groundY": 164
+    },
+    "crouch-light-punch_03": {
+      "file": "crouch-light-punch_03.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING PUNCH 3",
+      "rect": [
+        726,
+        74,
+        303,
+        225
+      ],
+      "scale": 0.7536,
+      "size": [
+        228,
+        170
+      ],
+      "groundY": 167
+    },
+    "crouch-medium-punch_01": {
+      "file": "crouch-medium-punch_01.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING STRONG PUNCH 1",
+      "rect": [
+        1183,
+        84,
+        209,
+        216
+      ],
+      "scale": 0.7536,
+      "size": [
+        157,
+        163
+      ],
+      "groundY": 160
+    },
+    "crouch-medium-punch_02": {
+      "file": "crouch-medium-punch_02.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING STRONG PUNCH 2",
+      "rect": [
+        1489,
+        84,
+        219,
+        215
+      ],
+      "scale": 0.7536,
+      "size": [
+        165,
+        162
+      ],
+      "groundY": 160
+    },
+    "crouch-medium-punch_03": {
+      "file": "crouch-medium-punch_03.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING STRONG PUNCH 3",
+      "rect": [
+        1806,
+        74,
+        306,
+        225
+      ],
+      "scale": 0.7536,
+      "size": [
+        231,
+        170
+      ],
+      "groundY": 167
+    },
+    "crouch-light-kick_01": {
+      "file": "crouch-light-kick_01.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING KICK 1",
+      "rect": [
+        87,
+        450,
+        211,
+        215
+      ],
+      "scale": 0.7536,
+      "size": [
+        159,
+        162
+      ],
+      "groundY": 158
+    },
+    "crouch-light-kick_02": {
+      "file": "crouch-light-kick_02.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING KICK 2",
+      "rect": [
+        402,
+        456,
+        266,
+        208
+      ],
+      "scale": 0.7536,
+      "size": [
+        200,
+        157
+      ],
+      "groundY": 154
+    },
+    "crouch-light-kick_03": {
+      "file": "crouch-light-kick_03.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING KICK 3",
+      "rect": [
+        733,
+        457,
+        307,
+        207
+      ],
+      "scale": 0.7536,
+      "size": [
+        231,
+        156
+      ],
+      "groundY": 153
+    },
+    "crouch-medium-kick_01": {
+      "file": "crouch-medium-kick_01.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING STRONG KICK 1",
+      "rect": [
+        1180,
+        451,
+        210,
+        213
+      ],
+      "scale": 0.7536,
+      "size": [
+        158,
+        161
+      ],
+      "groundY": 157
+    },
+    "crouch-medium-kick_02": {
+      "file": "crouch-medium-kick_02.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING STRONG KICK 2",
+      "rect": [
+        1474,
+        450,
+        252,
+        214
+      ],
+      "scale": 0.7536,
+      "size": [
+        190,
+        161
+      ],
+      "groundY": 158
+    },
+    "crouch-medium-kick_03": {
+      "file": "crouch-medium-kick_03.png",
+      "sheet": "5-crouching-attacks.png",
+      "sheetLabel": "CROUCHING STRONG KICK 3",
+      "rect": [
+        1791,
+        459,
+        349,
+        205
+      ],
+      "scale": 0.7536,
+      "size": [
+        263,
+        154
+      ],
+      "groundY": 151
+    },
+    "block-stand_01": {
+      "file": "block-stand_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "BLOCK 1",
+      "rect": [
+        30,
+        78,
+        169,
+        219
+      ],
+      "scale": 1.0162,
+      "size": [
+        172,
+        223
+      ],
+      "groundY": 217
+    },
+    "block-stand_02": {
+      "file": "block-stand_02.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "BLOCK 2",
+      "rect": [
+        218,
+        76,
+        164,
+        221
+      ],
+      "scale": 1.0162,
+      "size": [
+        167,
+        225
+      ],
+      "groundY": 220
+    },
+    "hit-light_01": {
+      "file": "hit-light_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "HIT LIGHT 1",
+      "rect": [
+        464,
+        78,
+        171,
+        219
+      ],
+      "scale": 1.0162,
+      "size": [
+        174,
+        223
+      ],
+      "groundY": 217
+    },
+    "hit-light_02": {
+      "file": "hit-light_02.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "HIT LIGHT 2",
+      "rect": [
+        661,
+        113,
+        144,
+        183
+      ],
+      "scale": 1.0162,
+      "size": [
+        146,
+        186
+      ],
+      "groundY": 182
+    },
+    "hit-heavy_01": {
+      "file": "hit-heavy_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "HIT HEAVY 1",
+      "rect": [
+        872,
+        78,
+        159,
+        218
+      ],
+      "scale": 1.0162,
+      "size": [
+        162,
+        222
+      ],
+      "groundY": 217
+    },
+    "hit-heavy_02": {
+      "file": "hit-heavy_02.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "HIT HEAVY 2",
+      "rect": [
+        1040,
+        108,
+        166,
+        187
+      ],
+      "scale": 1.0162,
+      "size": [
+        169,
+        190
+      ],
+      "groundY": 187
+    },
+    "hit-heavy_03": {
+      "file": "hit-heavy_03.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "HIT HEAVY 3",
+      "rect": [
+        1221,
+        154,
+        163,
+        138
+      ],
+      "scale": 1.0162,
+      "size": [
+        166,
+        140
+      ],
+      "groundY": 140
+    },
+    "knockdown_01": {
+      "file": "knockdown_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "KNOCKDOWN 1",
+      "rect": [
+        1435,
+        94,
+        209,
+        159
+      ],
+      "scale": 1.0162,
+      "size": [
+        212,
+        162
+      ],
+      "groundY": 201
+    },
+    "knockdown_02": {
+      "file": "knockdown_02.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "KNOCKDOWN 2",
+      "rect": [
+        1645,
+        165,
+        241,
+        119
+      ],
+      "scale": 1.0162,
+      "size": [
+        245,
+        121
+      ],
+      "groundY": 129
+    },
+    "knockdown_03": {
+      "file": "knockdown_03.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "KNOCKDOWN 3",
+      "rect": [
+        1903,
+        214,
+        262,
+        71
+      ],
+      "scale": 1.0162,
+      "size": [
+        266,
+        72
+      ],
+      "groundY": 79
+    },
+    "getup_01": {
+      "file": "getup_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "GET UP 1",
+      "rect": [
+        23,
+        564,
+        235,
+        98
+      ],
+      "scale": 1.0162,
+      "size": [
+        239,
+        100
+      ],
+      "groundY": 96
+    },
+    "getup_02": {
+      "file": "getup_02.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "GET UP 2",
+      "rect": [
+        269,
+        510,
+        188,
+        150
+      ],
+      "scale": 1.0162,
+      "size": [
+        191,
+        152
+      ],
+      "groundY": 150
+    },
+    "getup_03": {
+      "file": "getup_03.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "GET UP 3",
+      "rect": [
+        474,
+        438,
+        175,
+        224
+      ],
+      "scale": 1.0162,
+      "size": [
+        178,
+        228
+      ],
+      "groundY": 224
+    },
+    "block-hit_01": {
+      "file": "block-hit_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "BLOCK HIT 1",
+      "rect": [
+        754,
+        446,
+        174,
+        216
+      ],
+      "scale": 1.0162,
+      "size": [
+        177,
+        220
+      ],
+      "groundY": 215
+    },
+    "dizzy_01": {
+      "file": "dizzy_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "STUN 1",
+      "rect": [
+        1095,
+        442,
+        169,
+        221
+      ],
+      "scale": 1.0162,
+      "size": [
+        172,
+        225
+      ],
+      "groundY": 220
+    },
+    "dizzy_02": {
+      "file": "dizzy_02.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "STUN 2",
+      "rect": [
+        1294,
+        436,
+        165,
+        226
+      ],
+      "scale": 1.0162,
+      "size": [
+        168,
+        230
+      ],
+      "groundY": 226
+    },
+    "dizzy_03": {
+      "file": "dizzy_03.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "STUN 3",
+      "rect": [
+        1500,
+        448,
+        161,
+        214
+      ],
+      "scale": 1.0162,
+      "size": [
+        164,
+        217
+      ],
+      "groundY": 213
+    },
+    "downed_01": {
+      "file": "downed_01.png",
+      "sheet": "6-hit-block-knockdown-dizzy.png",
+      "sheetLabel": "DOWNED 1",
+      "rect": [
+        1780,
+        578,
+        353,
+        75
+      ],
+      "scale": 1.0162,
+      "size": [
+        359,
+        76
+      ],
+      "groundY": 81
+    },
+    "mohawk-ram_01": {
+      "file": "mohawk-ram_01.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "MOHAWK RAM 1",
+      "rect": [
+        84,
+        73,
+        207,
+        229
+      ],
+      "scale": 1.0003,
+      "size": [
+        207,
+        229
+      ],
+      "groundY": 223
+    },
+    "mohawk-ram_02": {
+      "file": "mohawk-ram_02.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "MOHAWK RAM 2",
+      "rect": [
+        451,
+        109,
+        180,
+        191
+      ],
+      "scale": 1.0003,
+      "size": [
+        180,
+        191
+      ],
+      "groundY": 187
+    },
+    "mohawk-ram_03": {
+      "file": "mohawk-ram_03.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "MOHAWK RAM 3",
+      "rect": [
+        762,
+        98,
+        240,
+        202
+      ],
+      "scale": 1.0003,
+      "size": [
+        240,
+        202
+      ],
+      "groundY": 198
+    },
+    "mohawk-ram_04": {
+      "file": "mohawk-ram_04.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "MOHAWK RAM 4",
+      "rect": [
+        1081,
+        96,
+        281,
+        191
+      ],
+      "scale": 1.0003,
+      "size": [
+        281,
+        191
+      ],
+      "groundY": 200
+    },
+    "mohawk-ram_05": {
+      "file": "mohawk-ram_05.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "MOHAWK RAM 5",
+      "rect": [
+        1453,
+        94,
+        373,
+        193
+      ],
+      "scale": 1.0003,
+      "size": [
+        373,
+        193
+      ],
+      "groundY": 202
+    },
+    "mohawk-ram_06": {
+      "file": "mohawk-ram_06.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "MOHAWK RAM 6",
+      "rect": [
+        1891,
+        67,
+        218,
+        234
+      ],
+      "scale": 1.0003,
+      "size": [
+        218,
+        234
+      ],
+      "groundY": 229
+    },
+    "rising-chop_01": {
+      "file": "rising-chop_01.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "RISING CHOP 1",
+      "rect": [
+        130,
+        434,
+        204,
+        221
+      ],
+      "scale": 1.0003,
+      "size": [
+        204,
+        221
+      ],
+      "groundY": 217
+    },
+    "rising-chop_02": {
+      "file": "rising-chop_02.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "RISING CHOP 2",
+      "rect": [
+        527,
+        462,
+        249,
+        190
+      ],
+      "scale": 1.0003,
+      "size": [
+        249,
+        190
+      ],
+      "groundY": 189
+    },
+    "rising-chop_03": {
+      "file": "rising-chop_03.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "RISING CHOP 3",
+      "rect": [
+        945,
+        431,
+        271,
+        225
+      ],
+      "scale": 1.0003,
+      "size": [
+        271,
+        225
+      ],
+      "groundY": 220
+    },
+    "rising-chop_04": {
+      "file": "rising-chop_04.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "RISING CHOP 4",
+      "rect": [
+        1387,
+        379,
+        210,
+        278
+      ],
+      "scale": 1.0003,
+      "size": [
+        210,
+        278
+      ],
+      "groundY": 272
+    },
+    "rising-chop_05": {
+      "file": "rising-chop_05.png",
+      "sheet": "8-mohawk-ram-rising-chop.png",
+      "sheetLabel": "RISING CHOP 5",
+      "rect": [
+        1815,
+        437,
+        236,
+        215
+      ],
+      "scale": 1.0003,
+      "size": [
+        236,
+        215
+      ],
+      "groundY": 214
+    },
+    "alt/mohawk-ram_01": {
+      "file": "alt/mohawk-ram_01.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "MOHAWK RAM (alternate sheet) 1",
+      "rect": [
+        450,
+        14,
+        188,
+        220
+      ],
+      "scale": 1.0116,
+      "size": [
+        190,
+        223
+      ],
+      "groundY": 214
+    },
+    "alt/mohawk-ram_02": {
+      "file": "alt/mohawk-ram_02.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "MOHAWK RAM (alternate sheet) 2",
+      "rect": [
+        715,
+        51,
+        164,
+        180
+      ],
+      "scale": 1.0116,
+      "size": [
+        166,
+        182
+      ],
+      "groundY": 177
+    },
+    "alt/mohawk-ram_03": {
+      "file": "alt/mohawk-ram_03.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "MOHAWK RAM (alternate sheet) 3",
+      "rect": [
+        965,
+        40,
+        228,
+        190
+      ],
+      "scale": 1.0116,
+      "size": [
+        231,
+        192
+      ],
+      "groundY": 188
+    },
+    "alt/mohawk-ram_04": {
+      "file": "alt/mohawk-ram_04.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "MOHAWK RAM (alternate sheet) 4",
+      "rect": [
+        1254,
+        35,
+        274,
+        182
+      ],
+      "scale": 1.0116,
+      "size": [
+        277,
+        184
+      ],
+      "groundY": 193
+    },
+    "alt/mohawk-ram_05": {
+      "file": "alt/mohawk-ram_05.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "MOHAWK RAM (alternate sheet) 5",
+      "rect": [
+        1568,
+        29,
+        349,
+        188
+      ],
+      "scale": 1.0116,
+      "size": [
+        353,
+        190
+      ],
+      "groundY": 199
+    },
+    "alt/mohawk-ram_06": {
+      "file": "alt/mohawk-ram_06.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "MOHAWK RAM (alternate sheet) 6",
+      "rect": [
+        1933,
+        14,
+        203,
+        219
+      ],
+      "scale": 1.0116,
+      "size": [
+        205,
+        222
+      ],
+      "groundY": 214
+    },
+    "alt/rising-chop_01": {
+      "file": "alt/rising-chop_01.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "RISING CHOP (alternate sheet) 1",
+      "rect": [
+        464,
+        306,
+        202,
+        225
+      ],
+      "scale": 1.0116,
+      "size": [
+        204,
+        228
+      ],
+      "groundY": 221
+    },
+    "alt/rising-chop_02": {
+      "file": "alt/rising-chop_02.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "RISING CHOP (alternate sheet) 2",
+      "rect": [
+        786,
+        344,
+        230,
+        182
+      ],
+      "scale": 1.0116,
+      "size": [
+        233,
+        184
+      ],
+      "groundY": 182
+    },
+    "alt/rising-chop_03": {
+      "file": "alt/rising-chop_03.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "RISING CHOP (alternate sheet) 3",
+      "rect": [
+        1114,
+        309,
+        254,
+        220
+      ],
+      "scale": 1.0116,
+      "size": [
+        257,
+        223
+      ],
+      "groundY": 217
+    },
+    "alt/rising-chop_04": {
+      "file": "alt/rising-chop_04.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "RISING CHOP (alternate sheet) 4",
+      "rect": [
+        1467,
+        279,
+        193,
+        248
+      ],
+      "scale": 1.0116,
+      "size": [
+        195,
+        251
+      ],
+      "groundY": 248
+    },
+    "alt/rising-chop_05": {
+      "file": "alt/rising-chop_05.png",
+      "sheet": "7-mohawk-ram-rising-chop-alt.png",
+      "sheetLabel": "RISING CHOP (alternate sheet) 5",
+      "rect": [
+        1798,
+        318,
+        232,
+        212
+      ],
+      "scale": 1.0116,
+      "size": [
+        235,
+        214
+      ],
+      "groundY": 208
+    }
+  }
+}
