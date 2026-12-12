@@ -2,10 +2,13 @@ import { CAMERA_HEIGHT, CAMERA_WIDTH, SUB } from '../engine/constants';
 import { activeHitbox, hurtboxes } from '../engine/fighter';
 import { worldBox } from '../engine/geometry';
 import { cameraX } from '../engine/space';
-import type { Box, Defs, FighterDef, FighterState, GameEvent, MatchState, ProjectileState } from '../engine/types';
+import type { Box, Defs, FighterDef, FighterState, GameEvent, MatchState, ProjectileState, Strength } from '../engine/types';
+import { animFrame } from './animation';
+import { ART } from './art';
 import { Effects } from './effects';
 import { ComboDisplay, drawHud, HealthTrail } from './hud';
 import { placeholderShapes, type Shape } from './placeholder';
+import { SpriteSheet } from './sprites';
 import { computeViewport, FLOOR_Y, type Viewport } from './viewport';
 
 const FLOOR_LINE_SPACING = 120;
@@ -18,11 +21,21 @@ export class Renderer {
   /** combos[i] = the combo player i is landing (read from the other fighter). */
   private combos: [ComboDisplay, ComboDisplay] = [new ComboDisplay(), new ComboDisplay()];
   private lastTick = -1;
+  /** Drawn art by fighter id; loading starts at once so it is ready by the first fight. */
+  private readonly sheets = new Map<string, SpriteSheet>();
+  /** Strength of the last hit each player took, for light or heavy hit poses. */
+  private hitTaken: [Strength | null, Strength | null] = [null, null];
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D is not available in this browser');
     this.ctx = ctx;
+    for (const [id, art] of Object.entries(ART)) this.sheets.set(id, new SpriteSheet(art));
+  }
+
+  /** Fighter ids whose art has loaded (for tests and debugging). */
+  get artReady(): string[] {
+    return [...this.sheets].filter(([, sh]) => sh.ready).map(([id]) => id);
   }
 
   /** Fits the 16:9 picture inside `area` (CSS pixels), centred, and returns where it ended up. */
@@ -38,7 +51,10 @@ export class Renderer {
     return { x, y, w: this.vp.cssWidth, h: this.vp.cssHeight };
   }
 
-  addEvents(events: GameEvent[]): void { this.effects.add(events); }
+  addEvents(events: GameEvent[]): void {
+    this.effects.add(events);
+    for (const e of events) if (e.type === 'hit') this.hitTaken[e.attacker === 0 ? 1 : 0] = e.strength;
+  }
   tickEffects(): void { this.effects.tick(); }
 
   /** Draws in logical 1280×720 units. */
@@ -54,6 +70,7 @@ export class Renderer {
       this.trails = [new HealthTrail(s.fighters[0].health), new HealthTrail(s.fighters[1].health)];
       this.combos = [new ComboDisplay(), new ComboDisplay()];
       this.effects.clear();
+      this.hitTaken = [null, null];
       this.lastTick = s.tick;
     }
     const steps = Math.min(4, Math.max(0, s.tick - this.lastTick));
@@ -74,9 +91,11 @@ export class Renderer {
     for (const f of s.fighters) this.drawShadow(ctx, f, camX);
     // Draw the fighter who is attacking on top.
     const order = s.fighters[1].action === 'attack' ? [0, 1] : [1, 0];
-    for (const i of order) this.drawFighter(ctx, s.fighters[i]!, defs[i]!, camX);
+    const drawn = [false, false];
+    for (const i of order) drawn[i] = this.drawFighter(ctx, s.fighters[i]!, defs[i]!, camX, i as 0 | 1, i === 1 && defs[0].id === defs[1].id);
     for (const p of s.projectiles) this.drawProjectile(ctx, p, defs, camX);
-    s.fighters.forEach((f, i) => { if (f.action === 'dizzy') this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick); });
+    // Drawn dizzy frames have their own stars.
+    s.fighters.forEach((f, i) => { if (f.action === 'dizzy' && !drawn[i]) this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick); });
     this.effects.draw(ctx, camX);
     drawHud(ctx, s, defs, [this.trails[0].value, this.trails[1].value], [this.combos[0].shown, this.combos[1].shown]);
     if (s.freeze) {
@@ -174,7 +193,18 @@ export class Renderer {
     ctx.fill();
   }
 
-  private drawFighter(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number): void {
+  /** Draws the fighter's art if it has loaded, else placeholder shapes. Returns true for art. */
+  private drawFighter(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number, player: 0 | 1, altColors: boolean): boolean {
+    const sheet = this.sheets.get(def.id);
+    if (sheet?.ready) {
+      const frame = animFrame(f, def, sheet.art, this.hitTaken[player]);
+      if (sheet.draw(ctx, frame, f.x / SUB - camX, FLOOR_Y - f.y / SUB, f.facing, altColors)) return true;
+    }
+    this.drawPlaceholder(ctx, f, def, camX);
+    return false;
+  }
+
+  private drawPlaceholder(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number): void {
     const shapes = placeholderShapes(f, def);
     ctx.save();
     ctx.lineWidth = 3;

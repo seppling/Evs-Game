@@ -84,6 +84,8 @@ export class App {
   }
 
   get touchControls(): boolean { return this.touchOn; }
+  /** Fighter ids whose drawn art has loaded. */
+  get artReady(): string[] { return this.renderer.artReady; }
 
   private resize(): void {
     const w = this.win.innerWidth, h = this.win.innerHeight;

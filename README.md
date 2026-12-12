@@ -1,6 +1,6 @@
 # Evs-Game
 
-An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight, or play on a phone against the computer. Eight fighters are designed by our head character designer; the first two are playable now as placeholder figures while the art is being made.
+An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight, or play on a phone against the computer. Eight fighters are designed by our head character designer; the first two are playable now. Mohawk Man is drawn from his finished art; Spin Kicker is still a placeholder figure until hers is done.
 
 ## How to play
 
@@ -82,7 +82,16 @@ npm run e2e         # browser smoke test (Playwright)
 - `cpu`: `easy`, `medium` or `hard` makes Player 2 the CPU; `off` makes Player 2 a person
 - `touch`: `1` shows the touch controls (handy on a desktop browser in phone mode), `0` hides them
 
-Anything invalid falls back to the remembered choice, then the default. `npm run e2e` also plays the game on an emulated iPhone (touch events, phone screen) in Chromium; real-device testing in Safari is still worth doing after changes to the controls.
+Anything invalid falls back to the remembered choice, then the default. Press **F1** during a fight to see hitboxes. `npm run e2e` also plays the game on an emulated iPhone (touch events, phone screen) in Chromium; real-device testing in Safari is still worth doing after changes to the controls.
+
+### Fighter art
+
+A fighter's art goes through two steps, both run by hand when the art changes:
+
+1. `tools/cut-sheets` cuts the labelled sprite sheets into one PNG per frame in `public/assets/fighters/<id>/` (see its README).
+2. `python3 tools/pack-atlas/pack_atlas.py <id>` packs those frames into `atlas.webp` (about 1 MB for Mohawk Man, one download) and writes `src/render/art/<id>-atlas.ts` with each frame's place in the atlas and the point that sits on the fighter's position.
+
+`src/render/art/<id>.ts` says which frames each move shows: one list per move frame, spread over its ticks, so the most extended pose lines up with the hitbox. Moves with no art yet borrow the nearest drawn pose. A fighter with no art file is drawn as placeholder shapes. In a mirror match, Player 2's hair and wraps turn blue.
 
 ## Publishing
 

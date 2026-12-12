@@ -8,6 +8,8 @@ test('boots, starts a match, moves P1, finishes a timed round, no errors', async
   expect(await page.evaluate(() => (window as any).__evs.mode())).toBe('title');
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => (window as any).__evs.state()?.phase), { timeout: 5000 }).toBe('fight');
+  // Mohawk Man's sprite atlas loads (he is drawn from it, not placeholder shapes).
+  await expect.poll(() => page.evaluate(() => (window as any).__evs.art()), { timeout: 5000 }).toContain('mohawk-man');
   const x0 = await page.evaluate(() => (window as any).__evs.state().fighters[0].x);
   await page.keyboard.down('KeyD');
   await page.waitForTimeout(500);
