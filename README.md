@@ -94,3 +94,4 @@ Every push to `main` runs the tests and deploys to GitHub Pages. The repository'
 - [Art guide (for the humans)](docs/art-brief.md)
 - [Image-model brief (upload this to the image model)](docs/image-model-brief.md)
 - [Milestone 1 plan](docs/superpowers/plans/2026-11-06-m1-playable-skeleton.md)
+- [Sprite sheet cutter, and which Mohawk Man frames exist](tools/cut-sheets/README.md)

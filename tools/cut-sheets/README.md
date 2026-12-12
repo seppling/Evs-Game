@@ -1,0 +1,57 @@
+# Sprite sheet cutter
+
+Turns a fighter's labelled sprite sheets (several poses per image, on a flat magenta or green background, with black label boxes, divider lines and frame numbers) into one transparent PNG per frame, named the way the game expects.
+
+```bash
+pip install numpy scipy pillow
+python3 tools/cut-sheets/cut_sheets.py tools/cut-sheets/mohawk-man.json --preview /tmp/preview
+```
+
+- **Input:** the sheets, in the folder the layout file names (`sheetsDir`). Raw art lives under `art-src/`, which git ignores (spec section 13: only processed assets are committed).
+- **Output:** `<outDir>/<frame>.png` plus `frames.json`, which records the source sheet, label, cut rectangle, scale and floor line of every frame.
+- **`--preview`:** writes one contact sheet per input sheet, every frame on a checkerboard with its name, for a quick visual check.
+
+What it does to each sheet:
+1. Removes the background, keeping soft edges and unmixing the background color from the outlines.
+2. Removes divider lines (even slightly slanted ones), label boxes and frame numbers.
+3. Splits sprites that touch each other, using the frame numbers to know how many are there.
+4. Joins loose pieces such as dizzy stars to the nearest sprite.
+5. Names the sprites left to right from the layout file and checks that the counts match.
+6. Scales each sheet so the fighter is the same size everywhere (`sameSizeAs` in the layout file: frames in the same pose as `idle_01` or `crouch_02`).
+
+## Layout file
+
+Each sheet lists its rows top to bottom. Each row lists its labelled groups left to right as `[file name, frame count, label on the sheet]`. A count of `0` saves a single frame with no `_NN` number. A sheet with `"outDir"` writes into that subfolder, used here for an alternate version of a sheet.
+
+## Mohawk Man
+
+Cut from 8 sheets on 2026-12-05 into `public/assets/fighters/mohawk-man/`: 102 frames, plus 11 alternates in `alt/`. Sheets 7 and 8 both show Mohawk Ram and Rising Chop. Sheet 8 is used (its labels match the other sheets), and sheet 7's version is kept in `alt/`.
+
+| Sheet label | Files |
+|---|---|
+| Reference (front, side, back) | `reference-front`, `reference-side`, `reference-back` |
+| Intro 1–4, Victory 1–3, Lose 1 | `intro_01`–`04`, `win_01`–`03`, `lose_01` |
+| Idle, Walk, Crouch, Jump, Jump Flip | `idle_01`–`03`, `walk_01`–`04`, `crouch_01`–`02`, `jump_01`–`03`, `jump-flip_01`–`02` |
+| Standing Punch / Strong Punch / Chop | `stand-light-punch_01`–`04`, `stand-medium-punch_01`–`03`, `stand-heavy-punch_01`–`03` |
+| Standing Kick / Strong Kick / Roundhouse Kick | `stand-light-kick_01`–`04`, `stand-medium-kick_01`–`03`, `stand-heavy-kick_01`–`03` |
+| Crouching Punch / Strong Punch | `crouch-light-punch_01`–`03`, `crouch-medium-punch_01`–`03` |
+| Crouching Kick / Strong Kick | `crouch-light-kick_01`–`03`, `crouch-medium-kick_01`–`03` |
+| Jumping Punch / Chop | `jump-punch_01`–`03`, `jump-heavy-punch_01`–`02` |
+| Jumping Kick / Strong Kick | `jump-kick_01`–`03`, `jump-heavy-kick_01`–`03` |
+| Throw Start 1–2, Execute 1–2, End 1 | `throw_01`–`05` |
+| Block, Block Hit | `block-stand_01`–`02`, `block-hit_01` |
+| Hit Light, Hit Heavy | `hit-light_01`–`02`, `hit-heavy_01`–`03` |
+| Knockdown, Get Up, Downed | `knockdown_01`–`03`, `getup_01`–`03`, `downed_01` |
+| Stun | `dizzy_01`–`03` (the stars are part of the frames) |
+| Mohawk Ram, Rising Chop | `mohawk-ram_01`–`06`, `rising-chop_01`–`05` |
+
+"Strong" is the medium strength and "Chop" or "Roundhouse" the heavy one, following the brief's flavor note that his heavy punches are karate chops.
+
+**Not drawn yet**, compared with `docs/image-model-brief.md`:
+- Crouching heavy punch (uppercut) and crouching heavy kick (sweep)
+- Crouching block and crouching hit
+- Karate Wave (`karate-wave_01`–`02`) and its fireball (`karate-wave-fx_01`–`02`)
+- The super, Thousand Chops (`super_01`–`04`)
+- Portrait
+
+Some names differ from the brief's frame list because the art has different groups: `hit-light`/`hit-heavy` instead of `hit-high`, `getup_01`–`03` instead of `knockdown_03`–`04`, plus `block-hit` and `downed`. The art import in Milestone 3 should follow these files.

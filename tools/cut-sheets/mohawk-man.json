@@ -1,0 +1,120 @@
+{
+  "fighter": "mohawk-man",
+  "sheetsDir": "art-src/mohawk-man/sheets",
+  "outDir": "public/assets/fighters/mohawk-man",
+  "note": "Each sheet lists its rows top to bottom, and each row lists its labelled groups left to right: [file name, frame count, label on the sheet]. A count of 0 means a single frame saved without a _NN number. Paths are relative to the repository root. A sheet with \"outDir\" writes into that subfolder.",
+  "sameSizeAs": {
+    "idle_01": ["idle_01", "intro_01", "stand-light-punch_01", "stand-light-kick_01", "throw_05",
+                "block-stand_01", "getup_03", "mohawk-ram_01", "rising-chop_01"],
+    "crouch_02": ["crouch_02", "crouch-light-punch_01", "crouch-light-kick_01"]
+  },
+  "sheets": [
+    {
+      "file": "1-reference-intro-win-lose.png",
+      "rows": [
+        [
+          ["reference-front", 0, "REFERENCE (FRONT)"],
+          ["reference-side", 0, "REFERENCE (SIDE)"],
+          ["reference-back", 0, "REFERENCE (BACK)"],
+          ["intro", 4, "INTRO"],
+          ["win", 3, "VICTORY"],
+          ["lose", 1, "LOSE"]
+        ]
+      ]
+    },
+    {
+      "file": "2-idle-walk-crouch-jump.png",
+      "rows": [
+        [
+          ["idle", 3, "IDLE"],
+          ["walk", 4, "WALK"],
+          ["crouch", 2, "CROUCH"],
+          ["jump", 3, "JUMP"],
+          ["jump-flip", 2, "JUMP FLIP"]
+        ]
+      ]
+    },
+    {
+      "file": "3-standing-attacks.png",
+      "rows": [
+        [
+          ["stand-light-punch", 4, "STANDING PUNCH"],
+          ["stand-medium-punch", 3, "STANDING STRONG PUNCH"],
+          ["stand-heavy-punch", 3, "STANDING CHOP"]
+        ],
+        [
+          ["stand-light-kick", 4, "STANDING KICK"],
+          ["stand-medium-kick", 3, "STANDING STRONG KICK"],
+          ["stand-heavy-kick", 3, "ROUNDHOUSE KICK"]
+        ]
+      ]
+    },
+    {
+      "file": "4-jumping-attacks-throw.png",
+      "rows": [
+        [
+          ["jump-punch", 3, "JUMPING PUNCH"],
+          ["jump-kick", 3, "JUMPING KICK"],
+          ["jump-heavy-kick", 3, "JUMPING STRONG KICK"]
+        ],
+        [
+          ["jump-heavy-punch", 2, "JUMPING CHOP"],
+          ["throw", 5, "THROW START 1-2, THROW EXECUTE 3-4, THROW END 5"]
+        ]
+      ]
+    },
+    {
+      "file": "5-crouching-attacks.png",
+      "rows": [
+        [
+          ["crouch-light-punch", 3, "CROUCHING PUNCH"],
+          ["crouch-medium-punch", 3, "CROUCHING STRONG PUNCH"]
+        ],
+        [
+          ["crouch-light-kick", 3, "CROUCHING KICK"],
+          ["crouch-medium-kick", 3, "CROUCHING STRONG KICK"]
+        ]
+      ]
+    },
+    {
+      "file": "6-hit-block-knockdown-dizzy.png",
+      "rows": [
+        [
+          ["block-stand", 2, "BLOCK"],
+          ["hit-light", 2, "HIT LIGHT"],
+          ["hit-heavy", 3, "HIT HEAVY"],
+          ["knockdown", 3, "KNOCKDOWN"]
+        ],
+        [
+          ["getup", 3, "GET UP"],
+          ["block-hit", 1, "BLOCK HIT"],
+          ["dizzy", 3, "STUN"],
+          ["downed", 1, "DOWNED"]
+        ]
+      ]
+    },
+    {
+      "file": "8-mohawk-ram-rising-chop.png",
+      "rows": [
+        [
+          ["mohawk-ram", 6, "MOHAWK RAM"]
+        ],
+        [
+          ["rising-chop", 5, "RISING CHOP"]
+        ]
+      ]
+    },
+    {
+      "file": "7-mohawk-ram-rising-chop-alt.png",
+      "outDir": "alt",
+      "rows": [
+        [
+          ["mohawk-ram", 6, "MOHAWK RAM (alternate sheet)"]
+        ],
+        [
+          ["rising-chop", 5, "RISING CHOP (alternate sheet)"]
+        ]
+      ]
+    }
+  ]
+}
