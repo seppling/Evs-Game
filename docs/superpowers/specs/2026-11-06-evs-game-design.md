@@ -29,10 +29,10 @@ An original 2D fighting game in the spirit of early-90s arcade fighters, built t
 ## 3. Not in scope (for now)
 
 - Online play. The engine is deterministic (section 7.3), so it could be added later.
-- Mobile phones and touch controls.
+- ~~Mobile phones and touch controls.~~ Added 2026-12-12: on-screen touch controls and a home-screen web app for iPhone and iPad (see the README). Still browser-based; no App Store app.
 - Story mode, cutscenes, training mode, tournament brackets.
 - Music. Sound effects are in, music is a later addition.
-- Safari support. Chrome, Edge and Firefox on desktop are the targets.
+- ~~Safari support.~~ Added 2026-12-12 for iPhone and iPad. Chrome, Edge and Firefox on desktop remain targets.
 
 ---
 

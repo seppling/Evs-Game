@@ -11,5 +11,9 @@ export default defineConfig({
     timeout: 120_000,
   },
   use: { baseURL: 'http://localhost:4173' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', testMatch: 'smoke.spec.ts', use: { ...devices['Desktop Chrome'] } },
+    // An iPhone held sideways: phone screen size, touch and user agent, run in Chromium (the browser CI installs).
+    { name: 'iphone', testMatch: 'touch.spec.ts', use: { ...devices['iPhone 13 landscape'], defaultBrowserType: 'chromium' } },
+  ],
 });

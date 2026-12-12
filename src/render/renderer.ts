@@ -25,12 +25,17 @@ export class Renderer {
     this.ctx = ctx;
   }
 
-  resize(winW: number, winH: number, dpr: number): void {
-    this.vp = computeViewport(winW, winH, dpr);
+  /** Fits the 16:9 picture inside `area` (CSS pixels), centred, and returns where it ended up. */
+  resize(area: { x: number; y: number; w: number; h: number }, dpr: number): { x: number; y: number; w: number; h: number } {
+    this.vp = computeViewport(area.w, area.h, dpr);
+    const x = Math.round(area.x + (area.w - this.vp.cssWidth) / 2), y = Math.round(area.y + (area.h - this.vp.cssHeight) / 2);
+    this.canvas.style.left = `${x}px`;
+    this.canvas.style.top = `${y}px`;
     this.canvas.style.width = `${this.vp.cssWidth}px`;
     this.canvas.style.height = `${this.vp.cssHeight}px`;
     this.canvas.width = this.vp.pixelWidth;
     this.canvas.height = this.vp.pixelHeight;
+    return { x, y, w: this.vp.cssWidth, h: this.vp.cssHeight };
   }
 
   addEvents(events: GameEvent[]): void { this.effects.add(events); }
@@ -222,7 +227,8 @@ export class Renderer {
     ctx.restore();
   }
 
-  drawTitle(joined: readonly [string, string], easy: readonly [boolean, boolean] = [false, false]): void {
+  /** The title screen: the logo and a few lines of help. The page's menu covers the lower part. */
+  drawTitle(lines: readonly string[]): void {
     const ctx = this.begin();
     const bg = ctx.createLinearGradient(0, 0, 0, CAMERA_HEIGHT);
     bg.addColorStop(0, '#1a1033');
@@ -235,17 +241,12 @@ export class Renderer {
     ctx.strokeStyle = '#000';
     ctx.lineWidth = 8;
     ctx.lineJoin = 'round';
-    ctx.font = 'bold 132px system-ui, sans-serif';
-    ctx.strokeText('EVS-GAME', 640, 230);
-    ctx.fillText('EVS-GAME', 640, 230);
+    ctx.font = 'bold 120px system-ui, sans-serif';
+    ctx.strokeText('EVS-GAME', 640, 110);
+    ctx.fillText('EVS-GAME', 640, 110);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 34px system-ui, sans-serif';
-    ctx.fillText('Controllers: press Start to join', 640, 380);
     ctx.font = '26px system-ui, sans-serif';
-    ctx.fillText('Special button (LB / Y / Numpad 7): toggle Easy mode', 640, 425);
-    ctx.fillText('Then press Start again (or Enter, or click) to fight!', 640, 465);
-    const label = (i: 0 | 1) => `P${i + 1}: ${joined[i]}${easy[i] ? ' · EASY' : ''}`;
-    ctx.fillText(`${label(0)}     ${label(1)}`, 640, 530);
+    lines.forEach((line, i) => ctx.fillText(line, 640, 200 + i * 34));
   }
 
   /** A dark band with centered lines, drawn over whatever is on screen. */

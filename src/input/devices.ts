@@ -131,13 +131,16 @@ export class PadAssigner {
   }
 }
 
-/** Player i = keyboard layout i merged with the pad in slot i. */
+/** Something else that drives Player 1 (the on-screen touch controls). */
+export interface InputSource { read(): RawInput }
+
+/** Player i = keyboard layout i merged with the pad in slot i. Player 1 also gets the touch controls. */
 export class DeviceManager {
   private readonly keyboard: Keyboard;
   private readonly assigner = new PadAssigner();
   private startWasDown = false;
 
-  constructor(target: EventTarget, private readonly getPads: () => readonly (GamepadLike | null)[]) {
+  constructor(target: EventTarget, private readonly getPads: () => readonly (GamepadLike | null)[], private readonly touch?: InputSource) {
     this.keyboard = new Keyboard(target);
   }
 
@@ -158,6 +161,7 @@ export class DeviceManager {
       return r;
     };
     const inputs: [RawInput, RawInput] = [read(0), read(1)];
+    if (this.touch) inputs[0] = mergeInputs(inputs[0], this.touch.read());
     const startDown = inputs[0].start || inputs[1].start || pads.some((p) => !!p && p.connected && padDown(p, PAD_BUTTONS.start));
     const startPressed = startDown && !this.startWasDown;
     this.startWasDown = startDown;

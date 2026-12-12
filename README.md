@@ -1,15 +1,26 @@
 # Evs-Game
 
-An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Eight fighters are designed by our head character designer; the first two are playable now as placeholder figures while the art is being made.
+An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight, or play on a phone against the computer. Eight fighters are designed by our head character designer; the first two are playable now as placeholder figures while the art is being made.
 
 ## How to play
 
 1. Open the game link (GitHub Pages, see below), or run it locally with `npm run dev`.
-2. On the title screen, each player presses **Start** on their controller to join. The first controller to join is Player 1. (Players on the keyboard don't need to join.)
-3. Press **Start** again (or **Enter**, or click) to fight.
-4. After a match, press **Start** for a rematch.
+2. On the title screen, pick the fighters and the opponent: the **CPU** (Easy, Medium or Hard) or **Player 2**. Each player with a controller presses **Start** to join. The first controller to join is Player 1; a second controller joining makes Player 2 a person. (Players on the keyboard don't need to join.)
+3. Press **FIGHT!** (or **Start**, or **Enter**).
+4. **Start** pauses. After a match, press **Start** or **Rematch**, or **Menu** to change fighters.
 
-**Keys:** **F1** shows hitboxes and frame info. **F** toggles fullscreen (between rounds). The game pauses if the tab is hidden or a controller is unplugged; press Start to carry on.
+The game remembers your last choices. **Keys:** **F1** shows hitboxes and frame info. **F** toggles fullscreen (between rounds). The game also pauses if the tab is hidden or a controller is unplugged.
+
+### On an iPhone or iPad
+
+Open the game link in Safari and turn the phone sideways (upright works too: the controls go under the picture).
+
+- **For full screen:** tap **Share**, then **Add to Home Screen**, and start the game from its icon. It then runs like an app, without Safari's bars.
+- **Left thumb:** the stick. Put your thumb down anywhere on the left side and slide; it follows your thumb.
+- **Right thumb:** six attack buttons (punches on top, kicks below, light to heavy from left to right), plus **Throw** and **Special**. You can slide from one button to the next.
+- **II** (top left) pauses.
+- On a touch screen the game starts against the CPU on Easy, with **Easy specials** on, so Special plus a direction does the special moves. Turn it off on the title screen to use the classic motions.
+- A Bluetooth controller works too: press its Start on the title screen to join.
 
 ### Controls
 
@@ -46,7 +57,11 @@ Inputs are written for a fighter facing right (↓↘→ = quarter-circle forwar
 
 ### Easy mode
 
-On the title screen, each player can press their **Special** button (LB / Y / Numpad 7) to turn Easy mode on or off. In Easy mode, Special plus a direction fires a special move and Special + a Heavy button fires the super. The regular inputs still work too. Easy-mode specials do 85% damage, so it stays fair.
+On the title screen, tap **Easy specials**, or each player can press their **Special** button (LB / Y / Numpad 7), to turn Easy mode on or off. In Easy mode, Special plus a direction fires a special move and Special + a Heavy button fires the super. The regular inputs still work too. Easy-mode specials do 85% damage, so it stays fair.
+
+### The CPU
+
+The CPU sends the same controller input a person would, motions and all, and sees what you do a little late, like a person reacting. **Easy** reacts slowly and rarely blocks; **Medium** blocks and anti-airs about half the time and does some combos; **Hard** reacts fast and punishes mistakes.
 
 ## Development
 
@@ -59,13 +74,15 @@ npm run build       # production build into dist/
 npm run e2e         # browser smoke test (Playwright)
 ```
 
-**Quick-setup URL parameters** (handy for testing): `?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3`
+**Quick-setup URL parameters** (handy for testing): `?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3&cpu=hard`
 - `p1`, `p2`: `mohawk-man` or `spin-kicker`
 - `time`: round timer in seconds, 1–99, or `none`
 - `rounds`: round wins needed, 1–3
-- `easy`: `1`, `2` or `12` turns on Easy mode for those players
+- `easy`: `1`, `2` or `12` turns on Easy mode for those players, `0` turns it off for both
+- `cpu`: `easy`, `medium` or `hard` makes Player 2 the CPU; `off` makes Player 2 a person
+- `touch`: `1` shows the touch controls (handy on a desktop browser in phone mode), `0` hides them
 
-Anything invalid falls back to the default.
+Anything invalid falls back to the remembered choice, then the default. `npm run e2e` also plays the game on an emulated iPhone (touch events, phone screen) in Chromium; real-device testing in Safari is still worth doing after changes to the controls.
 
 ## Publishing
 
