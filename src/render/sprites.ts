@@ -47,7 +47,8 @@ export class FighterArt {
       const res = await fetch(`${dir}frames.json`);
       if (!res.ok) return null;
       const manifest = (await res.json()) as Manifest;
-      const entries = Object.entries(manifest.frames).filter(([name]) => !name.startsWith('reference'));
+      // Skip the reference sheets and alternates kept in subfolders (alt/): the game never shows them.
+      const entries = Object.entries(manifest.frames).filter(([name]) => !name.startsWith('reference') && !name.includes('/'));
       const loaded = await Promise.all(entries.map(async ([name, fr]) => {
         const image = await loadImage(dir + fr.file);
         return [name, { image, anchorX: fr.anchor[0], anchorY: fr.anchor[1] }] as const;
