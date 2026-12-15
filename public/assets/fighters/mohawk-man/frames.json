@@ -1,6 +1,6 @@
 {
   "fighter": "mohawk-man",
-  "note": "rect is where the frame was cut from its sheet, before scaling by scale. groundY is that sheet row's floor line, measured down from the top of the saved image.",
+  "note": "rect is where the frame was cut from its sheet, before scaling by scale. groundY is that sheet row's floor line, measured down from the top of the saved image. anchor is the point [x, y] in the saved image that goes on the fighter's position (y is the bottom of the figure).",
   "frames": {
     "reference-front": {
       "file": "reference-front.png",
@@ -17,7 +17,11 @@
         160,
         220
       ],
-      "groundY": 216
+      "groundY": 216,
+      "anchor": [
+        51,
+        217
+      ]
     },
     "reference-side": {
       "file": "reference-side.png",
@@ -34,7 +38,11 @@
         73,
         224
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        34,
+        221
+      ]
     },
     "reference-back": {
       "file": "reference-back.png",
@@ -51,7 +59,11 @@
         133,
         223
       ],
-      "groundY": 219
+      "groundY": 219,
+      "anchor": [
+        52,
+        220
+      ]
     },
     "intro_01": {
       "file": "intro_01.png",
@@ -68,7 +80,11 @@
         152,
         224
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        49,
+        221
+      ]
     },
     "intro_02": {
       "file": "intro_02.png",
@@ -85,7 +101,11 @@
         141,
         251
       ],
-      "groundY": 247
+      "groundY": 247,
+      "anchor": [
+        50,
+        248
+      ]
     },
     "intro_03": {
       "file": "intro_03.png",
@@ -102,7 +122,11 @@
         140,
         247
       ],
-      "groundY": 244
+      "groundY": 244,
+      "anchor": [
+        50,
+        244
+      ]
     },
     "intro_04": {
       "file": "intro_04.png",
@@ -119,7 +143,11 @@
         105,
         231
       ],
-      "groundY": 228
+      "groundY": 228,
+      "anchor": [
+        43,
+        228
+      ]
     },
     "win_01": {
       "file": "win_01.png",
@@ -136,7 +164,11 @@
         164,
         225
       ],
-      "groundY": 221
+      "groundY": 221,
+      "anchor": [
+        51,
+        222
+      ]
     },
     "win_02": {
       "file": "win_02.png",
@@ -153,7 +185,11 @@
         154,
         224
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        50,
+        220
+      ]
     },
     "win_03": {
       "file": "win_03.png",
@@ -170,7 +206,11 @@
         181,
         244
       ],
-      "groundY": 241
+      "groundY": 241,
+      "anchor": [
+        62,
+        242
+      ]
     },
     "lose_01": {
       "file": "lose_01.png",
@@ -187,7 +227,11 @@
         142,
         209
       ],
-      "groundY": 206
+      "groundY": 206,
+      "anchor": [
+        55,
+        206
+      ]
     },
     "idle_01": {
       "file": "idle_01.png",
@@ -204,7 +248,11 @@
         148,
         225
       ],
-      "groundY": 214
+      "groundY": 214,
+      "anchor": [
+        50,
+        222
+      ]
     },
     "idle_02": {
       "file": "idle_02.png",
@@ -221,7 +269,11 @@
         140,
         225
       ],
-      "groundY": 214
+      "groundY": 214,
+      "anchor": [
+        50,
+        223
+      ]
     },
     "idle_03": {
       "file": "idle_03.png",
@@ -238,7 +290,11 @@
         149,
         226
       ],
-      "groundY": 215
+      "groundY": 215,
+      "anchor": [
+        50,
+        224
+      ]
     },
     "walk_01": {
       "file": "walk_01.png",
@@ -255,7 +311,11 @@
         154,
         212
       ],
-      "groundY": 206
+      "groundY": 206,
+      "anchor": [
+        56,
+        209
+      ]
     },
     "walk_02": {
       "file": "walk_02.png",
@@ -272,7 +332,11 @@
         146,
         213
       ],
-      "groundY": 208
+      "groundY": 208,
+      "anchor": [
+        62,
+        210
+      ]
     },
     "walk_03": {
       "file": "walk_03.png",
@@ -289,7 +353,11 @@
         135,
         219
       ],
-      "groundY": 210
+      "groundY": 210,
+      "anchor": [
+        58,
+        214
+      ]
     },
     "walk_04": {
       "file": "walk_04.png",
@@ -306,7 +374,11 @@
         145,
         220
       ],
-      "groundY": 212
+      "groundY": 212,
+      "anchor": [
+        59,
+        215
+      ]
     },
     "crouch_01": {
       "file": "crouch_01.png",
@@ -323,7 +395,11 @@
         133,
         167
       ],
-      "groundY": 166
+      "groundY": 166,
+      "anchor": [
+        91,
+        164
+      ]
     },
     "crouch_02": {
       "file": "crouch_02.png",
@@ -340,7 +416,11 @@
         150,
         163
       ],
-      "groundY": 160
+      "groundY": 160,
+      "anchor": [
+        102,
+        160
+      ]
     },
     "jump_01": {
       "file": "jump_01.png",
@@ -357,7 +437,11 @@
         150,
         192
       ],
-      "groundY": 192
+      "groundY": 192,
+      "anchor": [
+        97,
+        189
+      ]
     },
     "jump_02": {
       "file": "jump_02.png",
@@ -374,7 +458,11 @@
         113,
         170
       ],
-      "groundY": 219
+      "groundY": 219,
+      "anchor": [
+        65,
+        167
+      ]
     },
     "jump_03": {
       "file": "jump_03.png",
@@ -391,7 +479,11 @@
         124,
         189
       ],
-      "groundY": 197
+      "groundY": 197,
+      "anchor": [
+        67,
+        187
+      ]
     },
     "jump-flip_01": {
       "file": "jump-flip_01.png",
@@ -408,7 +500,11 @@
         133,
         126
       ],
-      "groundY": 177
+      "groundY": 177,
+      "anchor": [
+        67,
+        123
+      ]
     },
     "jump-flip_02": {
       "file": "jump-flip_02.png",
@@ -425,7 +521,11 @@
         137,
         164
       ],
-      "groundY": 181
+      "groundY": 181,
+      "anchor": [
+        88,
+        161
+      ]
     },
     "stand-light-punch_01": {
       "file": "stand-light-punch_01.png",
@@ -442,7 +542,11 @@
         179,
         225
       ],
-      "groundY": 219
+      "groundY": 219,
+      "anchor": [
+        49,
+        221
+      ]
     },
     "stand-light-punch_02": {
       "file": "stand-light-punch_02.png",
@@ -459,7 +563,11 @@
         161,
         216
       ],
-      "groundY": 212
+      "groundY": 212,
+      "anchor": [
+        51,
+        213
+      ]
     },
     "stand-light-punch_03": {
       "file": "stand-light-punch_03.png",
@@ -476,7 +584,11 @@
         170,
         213
       ],
-      "groundY": 209
+      "groundY": 209,
+      "anchor": [
+        50,
+        210
+      ]
     },
     "stand-light-punch_04": {
       "file": "stand-light-punch_04.png",
@@ -493,7 +605,11 @@
         203,
         212
       ],
-      "groundY": 208
+      "groundY": 208,
+      "anchor": [
+        52,
+        209
+      ]
     },
     "stand-medium-punch_01": {
       "file": "stand-medium-punch_01.png",
@@ -510,7 +626,11 @@
         192,
         225
       ],
-      "groundY": 219
+      "groundY": 219,
+      "anchor": [
+        49,
+        221
+      ]
     },
     "stand-medium-punch_02": {
       "file": "stand-medium-punch_02.png",
@@ -527,7 +647,11 @@
         195,
         214
       ],
-      "groundY": 210
+      "groundY": 210,
+      "anchor": [
+        50,
+        211
+      ]
     },
     "stand-medium-punch_03": {
       "file": "stand-medium-punch_03.png",
@@ -544,7 +668,11 @@
         243,
         212
       ],
-      "groundY": 208
+      "groundY": 208,
+      "anchor": [
+        50,
+        209
+      ]
     },
     "stand-heavy-punch_01": {
       "file": "stand-heavy-punch_01.png",
@@ -561,7 +689,11 @@
         194,
         224
       ],
-      "groundY": 219
+      "groundY": 219,
+      "anchor": [
+        51,
+        221
+      ]
     },
     "stand-heavy-punch_02": {
       "file": "stand-heavy-punch_02.png",
@@ -578,7 +710,11 @@
         196,
         224
       ],
-      "groundY": 219
+      "groundY": 219,
+      "anchor": [
+        49,
+        221
+      ]
     },
     "stand-heavy-punch_03": {
       "file": "stand-heavy-punch_03.png",
@@ -595,7 +731,11 @@
         236,
         216
       ],
-      "groundY": 212
+      "groundY": 212,
+      "anchor": [
+        50,
+        213
+      ]
     },
     "stand-light-kick_01": {
       "file": "stand-light-kick_01.png",
@@ -612,7 +752,11 @@
         189,
         226
       ],
-      "groundY": 223
+      "groundY": 223,
+      "anchor": [
+        50,
+        224
+      ]
     },
     "stand-light-kick_02": {
       "file": "stand-light-kick_02.png",
@@ -629,7 +773,11 @@
         128,
         224
       ],
-      "groundY": 222
+      "groundY": 222,
+      "anchor": [
+        55,
+        221
+      ]
     },
     "stand-light-kick_03": {
       "file": "stand-light-kick_03.png",
@@ -646,7 +794,11 @@
         165,
         227
       ],
-      "groundY": 224
+      "groundY": 224,
+      "anchor": [
+        44,
+        224
+      ]
     },
     "stand-light-kick_04": {
       "file": "stand-light-kick_04.png",
@@ -663,7 +815,11 @@
         190,
         226
       ],
-      "groundY": 223
+      "groundY": 223,
+      "anchor": [
+        47,
+        223
+      ]
     },
     "stand-medium-kick_01": {
       "file": "stand-medium-kick_01.png",
@@ -680,7 +836,11 @@
         187,
         226
       ],
-      "groundY": 223
+      "groundY": 223,
+      "anchor": [
+        50,
+        224
+      ]
     },
     "stand-medium-kick_02": {
       "file": "stand-medium-kick_02.png",
@@ -697,7 +857,11 @@
         156,
         225
       ],
-      "groundY": 222
+      "groundY": 222,
+      "anchor": [
+        65,
+        223
+      ]
     },
     "stand-medium-kick_03": {
       "file": "stand-medium-kick_03.png",
@@ -714,7 +878,11 @@
         235,
         224
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        70,
+        222
+      ]
     },
     "stand-heavy-kick_01": {
       "file": "stand-heavy-kick_01.png",
@@ -731,7 +899,11 @@
         183,
         225
       ],
-      "groundY": 222
+      "groundY": 222,
+      "anchor": [
+        50,
+        223
+      ]
     },
     "stand-heavy-kick_02": {
       "file": "stand-heavy-kick_02.png",
@@ -748,7 +920,11 @@
         135,
         225
       ],
-      "groundY": 222
+      "groundY": 222,
+      "anchor": [
+        59,
+        223
+      ]
     },
     "stand-heavy-kick_03": {
       "file": "stand-heavy-kick_03.png",
@@ -765,7 +941,11 @@
         223,
         220
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        59,
+        218
+      ]
     },
     "jump-punch_01": {
       "file": "jump-punch_01.png",
@@ -782,7 +962,11 @@
         149,
         221
       ],
-      "groundY": 216
+      "groundY": 216,
+      "anchor": [
+        89,
+        216
+      ]
     },
     "jump-punch_02": {
       "file": "jump-punch_02.png",
@@ -799,7 +983,11 @@
         156,
         216
       ],
-      "groundY": 208
+      "groundY": 208,
+      "anchor": [
+        102,
+        211
+      ]
     },
     "jump-punch_03": {
       "file": "jump-punch_03.png",
@@ -816,7 +1004,11 @@
         209,
         211
       ],
-      "groundY": 218
+      "groundY": 218,
+      "anchor": [
+        69,
+        206
+      ]
     },
     "jump-kick_01": {
       "file": "jump-kick_01.png",
@@ -833,7 +1025,11 @@
         137,
         219
       ],
-      "groundY": 215
+      "groundY": 215,
+      "anchor": [
+        73,
+        216
+      ]
     },
     "jump-kick_02": {
       "file": "jump-kick_02.png",
@@ -850,7 +1046,11 @@
         225,
         177
       ],
-      "groundY": 206
+      "groundY": 206,
+      "anchor": [
+        98,
+        174
+      ]
     },
     "jump-kick_03": {
       "file": "jump-kick_03.png",
@@ -867,7 +1067,11 @@
         242,
         185
       ],
-      "groundY": 207
+      "groundY": 207,
+      "anchor": [
+        53,
+        180
+      ]
     },
     "jump-heavy-kick_01": {
       "file": "jump-heavy-kick_01.png",
@@ -884,7 +1088,11 @@
         137,
         217
       ],
-      "groundY": 215
+      "groundY": 215,
+      "anchor": [
+        73,
+        214
+      ]
     },
     "jump-heavy-kick_02": {
       "file": "jump-heavy-kick_02.png",
@@ -901,7 +1109,11 @@
         160,
         217
       ],
-      "groundY": 206
+      "groundY": 206,
+      "anchor": [
+        98,
+        214
+      ]
     },
     "jump-heavy-kick_03": {
       "file": "jump-heavy-kick_03.png",
@@ -918,7 +1130,11 @@
         220,
         225
       ],
-      "groundY": 211
+      "groundY": 211,
+      "anchor": [
+        75,
+        222
+      ]
     },
     "jump-heavy-punch_01": {
       "file": "jump-heavy-punch_01.png",
@@ -935,7 +1151,11 @@
         121,
         218
       ],
-      "groundY": 228
+      "groundY": 228,
+      "anchor": [
+        48,
+        216
+      ]
     },
     "jump-heavy-punch_02": {
       "file": "jump-heavy-punch_02.png",
@@ -952,7 +1172,11 @@
         180,
         201
       ],
-      "groundY": 204
+      "groundY": 204,
+      "anchor": [
+        84,
+        198
+      ]
     },
     "throw_01": {
       "file": "throw_01.png",
@@ -969,7 +1193,11 @@
         232,
         222
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        51,
+        218
+      ]
     },
     "throw_02": {
       "file": "throw_02.png",
@@ -986,7 +1214,11 @@
         253,
         220
       ],
-      "groundY": 215
+      "groundY": 215,
+      "anchor": [
+        51,
+        216
+      ]
     },
     "throw_03": {
       "file": "throw_03.png",
@@ -1003,7 +1235,11 @@
         225,
         221
       ],
-      "groundY": 216
+      "groundY": 216,
+      "anchor": [
+        51,
+        217
+      ]
     },
     "throw_04": {
       "file": "throw_04.png",
@@ -1020,7 +1256,11 @@
         255,
         222
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        52,
+        218
+      ]
     },
     "throw_05": {
       "file": "throw_05.png",
@@ -1037,7 +1277,11 @@
         220,
         225
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        50,
+        221
+      ]
     },
     "crouch-light-punch_01": {
       "file": "crouch-light-punch_01.png",
@@ -1054,7 +1298,11 @@
         155,
         162
       ],
-      "groundY": 160
+      "groundY": 160,
+      "anchor": [
+        88,
+        160
+      ]
     },
     "crouch-light-punch_02": {
       "file": "crouch-light-punch_02.png",
@@ -1071,7 +1319,11 @@
         165,
         166
       ],
-      "groundY": 164
+      "groundY": 164,
+      "anchor": [
+        112,
+        164
+      ]
     },
     "crouch-light-punch_03": {
       "file": "crouch-light-punch_03.png",
@@ -1088,7 +1340,11 @@
         228,
         170
       ],
-      "groundY": 167
+      "groundY": 167,
+      "anchor": [
+        114,
+        168
+      ]
     },
     "crouch-medium-punch_01": {
       "file": "crouch-medium-punch_01.png",
@@ -1105,7 +1361,11 @@
         157,
         163
       ],
-      "groundY": 160
+      "groundY": 160,
+      "anchor": [
+        90,
+        161
+      ]
     },
     "crouch-medium-punch_02": {
       "file": "crouch-medium-punch_02.png",
@@ -1122,7 +1382,11 @@
         165,
         162
       ],
-      "groundY": 160
+      "groundY": 160,
+      "anchor": [
+        111,
+        160
+      ]
     },
     "crouch-medium-punch_03": {
       "file": "crouch-medium-punch_03.png",
@@ -1139,7 +1403,11 @@
         231,
         170
       ],
-      "groundY": 167
+      "groundY": 167,
+      "anchor": [
+        117,
+        168
+      ]
     },
     "crouch-light-kick_01": {
       "file": "crouch-light-kick_01.png",
@@ -1156,7 +1424,11 @@
         159,
         162
       ],
-      "groundY": 158
+      "groundY": 158,
+      "anchor": [
+        90,
+        159
+      ]
     },
     "crouch-light-kick_02": {
       "file": "crouch-light-kick_02.png",
@@ -1173,7 +1445,11 @@
         200,
         157
       ],
-      "groundY": 154
+      "groundY": 154,
+      "anchor": [
+        83,
+        155
+      ]
     },
     "crouch-light-kick_03": {
       "file": "crouch-light-kick_03.png",
@@ -1190,7 +1466,11 @@
         231,
         156
       ],
-      "groundY": 153
+      "groundY": 153,
+      "anchor": [
+        77,
+        154
+      ]
     },
     "crouch-medium-kick_01": {
       "file": "crouch-medium-kick_01.png",
@@ -1207,7 +1487,11 @@
         158,
         161
       ],
-      "groundY": 157
+      "groundY": 157,
+      "anchor": [
+        89,
+        159
+      ]
     },
     "crouch-medium-kick_02": {
       "file": "crouch-medium-kick_02.png",
@@ -1224,7 +1508,11 @@
         190,
         161
       ],
-      "groundY": 158
+      "groundY": 158,
+      "anchor": [
+        64,
+        159
+      ]
     },
     "crouch-medium-kick_03": {
       "file": "crouch-medium-kick_03.png",
@@ -1241,7 +1529,11 @@
         263,
         154
       ],
-      "groundY": 151
+      "groundY": 151,
+      "anchor": [
+        79,
+        152
+      ]
     },
     "block-stand_01": {
       "file": "block-stand_01.png",
@@ -1258,7 +1550,11 @@
         172,
         223
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        50,
+        220
+      ]
     },
     "block-stand_02": {
       "file": "block-stand_02.png",
@@ -1275,7 +1571,11 @@
         167,
         225
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        50,
+        222
+      ]
     },
     "hit-light_01": {
       "file": "hit-light_01.png",
@@ -1292,7 +1592,11 @@
         174,
         223
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        56,
+        220
+      ]
     },
     "hit-light_02": {
       "file": "hit-light_02.png",
@@ -1309,7 +1613,11 @@
         146,
         186
       ],
-      "groundY": 182
+      "groundY": 182,
+      "anchor": [
+        53,
+        183
+      ]
     },
     "hit-heavy_01": {
       "file": "hit-heavy_01.png",
@@ -1326,7 +1634,11 @@
         162,
         222
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        88,
+        220
+      ]
     },
     "hit-heavy_02": {
       "file": "hit-heavy_02.png",
@@ -1343,7 +1655,11 @@
         169,
         190
       ],
-      "groundY": 187
+      "groundY": 187,
+      "anchor": [
+        77,
+        188
+      ]
     },
     "hit-heavy_03": {
       "file": "hit-heavy_03.png",
@@ -1360,7 +1676,11 @@
         166,
         140
       ],
-      "groundY": 140
+      "groundY": 140,
+      "anchor": [
+        103,
+        137
+      ]
     },
     "knockdown_01": {
       "file": "knockdown_01.png",
@@ -1377,7 +1697,11 @@
         212,
         162
       ],
-      "groundY": 201
+      "groundY": 201,
+      "anchor": [
+        84,
+        159
+      ]
     },
     "knockdown_02": {
       "file": "knockdown_02.png",
@@ -1394,7 +1718,11 @@
         245,
         121
       ],
-      "groundY": 129
+      "groundY": 129,
+      "anchor": [
+        114,
+        119
+      ]
     },
     "knockdown_03": {
       "file": "knockdown_03.png",
@@ -1411,7 +1739,11 @@
         266,
         72
       ],
-      "groundY": 79
+      "groundY": 79,
+      "anchor": [
+        91,
+        69
+      ]
     },
     "getup_01": {
       "file": "getup_01.png",
@@ -1428,7 +1760,11 @@
         239,
         100
       ],
-      "groundY": 96
+      "groundY": 96,
+      "anchor": [
+        167,
+        95
+      ]
     },
     "getup_02": {
       "file": "getup_02.png",
@@ -1445,7 +1781,11 @@
         191,
         152
       ],
-      "groundY": 150
+      "groundY": 150,
+      "anchor": [
+        123,
+        149
+      ]
     },
     "getup_03": {
       "file": "getup_03.png",
@@ -1462,7 +1802,11 @@
         178,
         228
       ],
-      "groundY": 224
+      "groundY": 224,
+      "anchor": [
+        50,
+        225
+      ]
     },
     "block-hit_01": {
       "file": "block-hit_01.png",
@@ -1479,7 +1823,11 @@
         177,
         220
       ],
-      "groundY": 215
+      "groundY": 215,
+      "anchor": [
+        50,
+        217
+      ]
     },
     "dizzy_01": {
       "file": "dizzy_01.png",
@@ -1496,7 +1844,11 @@
         172,
         225
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        50,
+        221
+      ]
     },
     "dizzy_02": {
       "file": "dizzy_02.png",
@@ -1513,7 +1865,11 @@
         168,
         230
       ],
-      "groundY": 226
+      "groundY": 226,
+      "anchor": [
+        50,
+        227
+      ]
     },
     "dizzy_03": {
       "file": "dizzy_03.png",
@@ -1530,7 +1886,11 @@
         164,
         217
       ],
-      "groundY": 213
+      "groundY": 213,
+      "anchor": [
+        50,
+        214
+      ]
     },
     "downed_01": {
       "file": "downed_01.png",
@@ -1547,7 +1907,11 @@
         359,
         76
       ],
-      "groundY": 81
+      "groundY": 81,
+      "anchor": [
+        231,
+        73
+      ]
     },
     "mohawk-ram_01": {
       "file": "mohawk-ram_01.png",
@@ -1564,7 +1928,11 @@
         207,
         229
       ],
-      "groundY": 223
+      "groundY": 223,
+      "anchor": [
+        50,
+        226
+      ]
     },
     "mohawk-ram_02": {
       "file": "mohawk-ram_02.png",
@@ -1581,7 +1949,11 @@
         180,
         191
       ],
-      "groundY": 187
+      "groundY": 187,
+      "anchor": [
+        50,
+        188
+      ]
     },
     "mohawk-ram_03": {
       "file": "mohawk-ram_03.png",
@@ -1598,7 +1970,11 @@
         240,
         202
       ],
-      "groundY": 198
+      "groundY": 198,
+      "anchor": [
+        150,
+        199
+      ]
     },
     "mohawk-ram_04": {
       "file": "mohawk-ram_04.png",
@@ -1615,7 +1991,11 @@
         281,
         191
       ],
-      "groundY": 200
+      "groundY": 200,
+      "anchor": [
+        180,
+        188
+      ]
     },
     "mohawk-ram_05": {
       "file": "mohawk-ram_05.png",
@@ -1632,7 +2012,11 @@
         373,
         193
       ],
-      "groundY": 202
+      "groundY": 202,
+      "anchor": [
+        208,
+        190
+      ]
     },
     "mohawk-ram_06": {
       "file": "mohawk-ram_06.png",
@@ -1649,7 +2033,11 @@
         218,
         234
       ],
-      "groundY": 229
+      "groundY": 229,
+      "anchor": [
+        52,
+        232
+      ]
     },
     "rising-chop_01": {
       "file": "rising-chop_01.png",
@@ -1666,7 +2054,11 @@
         204,
         221
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        50,
+        218
+      ]
     },
     "rising-chop_02": {
       "file": "rising-chop_02.png",
@@ -1683,7 +2075,11 @@
         249,
         190
       ],
-      "groundY": 189
+      "groundY": 189,
+      "anchor": [
+        71,
+        187
+      ]
     },
     "rising-chop_03": {
       "file": "rising-chop_03.png",
@@ -1700,7 +2096,11 @@
         271,
         225
       ],
-      "groundY": 220
+      "groundY": 220,
+      "anchor": [
+        50,
+        222
+      ]
     },
     "rising-chop_04": {
       "file": "rising-chop_04.png",
@@ -1717,7 +2117,11 @@
         210,
         278
       ],
-      "groundY": 272
+      "groundY": 272,
+      "anchor": [
+        147,
+        275
+      ]
     },
     "rising-chop_05": {
       "file": "rising-chop_05.png",
@@ -1734,7 +2138,11 @@
         236,
         215
       ],
-      "groundY": 214
+      "groundY": 214,
+      "anchor": [
+        50,
+        212
+      ]
     },
     "alt/mohawk-ram_01": {
       "file": "alt/mohawk-ram_01.png",
@@ -1751,7 +2159,11 @@
         190,
         223
       ],
-      "groundY": 214
+      "groundY": 214,
+      "anchor": [
+        52,
+        219
+      ]
     },
     "alt/mohawk-ram_02": {
       "file": "alt/mohawk-ram_02.png",
@@ -1768,7 +2180,11 @@
         166,
         182
       ],
-      "groundY": 177
+      "groundY": 177,
+      "anchor": [
+        50,
+        179
+      ]
     },
     "alt/mohawk-ram_03": {
       "file": "alt/mohawk-ram_03.png",
@@ -1785,7 +2201,11 @@
         231,
         192
       ],
-      "groundY": 188
+      "groundY": 188,
+      "anchor": [
+        52,
+        189
+      ]
     },
     "alt/mohawk-ram_04": {
       "file": "alt/mohawk-ram_04.png",
@@ -1802,7 +2222,11 @@
         277,
         184
       ],
-      "groundY": 193
+      "groundY": 193,
+      "anchor": [
+        155,
+        181
+      ]
     },
     "alt/mohawk-ram_05": {
       "file": "alt/mohawk-ram_05.png",
@@ -1819,7 +2243,11 @@
         353,
         190
       ],
-      "groundY": 199
+      "groundY": 199,
+      "anchor": [
+        160,
+        186
+      ]
     },
     "alt/mohawk-ram_06": {
       "file": "alt/mohawk-ram_06.png",
@@ -1836,7 +2264,11 @@
         205,
         222
       ],
-      "groundY": 214
+      "groundY": 214,
+      "anchor": [
+        53,
+        218
+      ]
     },
     "alt/rising-chop_01": {
       "file": "alt/rising-chop_01.png",
@@ -1853,7 +2285,11 @@
         204,
         228
       ],
-      "groundY": 221
+      "groundY": 221,
+      "anchor": [
+        50,
+        224
+      ]
     },
     "alt/rising-chop_02": {
       "file": "alt/rising-chop_02.png",
@@ -1870,7 +2306,11 @@
         233,
         184
       ],
-      "groundY": 182
+      "groundY": 182,
+      "anchor": [
+        66,
+        181
+      ]
     },
     "alt/rising-chop_03": {
       "file": "alt/rising-chop_03.png",
@@ -1887,7 +2327,11 @@
         257,
         223
       ],
-      "groundY": 217
+      "groundY": 217,
+      "anchor": [
+        52,
+        219
+      ]
     },
     "alt/rising-chop_04": {
       "file": "alt/rising-chop_04.png",
@@ -1904,7 +2348,11 @@
         195,
         251
       ],
-      "groundY": 248
+      "groundY": 248,
+      "anchor": [
+        50,
+        248
+      ]
     },
     "alt/rising-chop_05": {
       "file": "alt/rising-chop_05.png",
@@ -1921,7 +2369,11 @@
         235,
         214
       ],
-      "groundY": 208
+      "groundY": 208,
+      "anchor": [
+        52,
+        211
+      ]
     }
   }
 }

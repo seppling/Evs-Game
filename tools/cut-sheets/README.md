@@ -8,7 +8,7 @@ python3 tools/cut-sheets/cut_sheets.py tools/cut-sheets/mohawk-man.json --previe
 ```
 
 - **Input:** the sheets, in the folder the layout file names (`sheetsDir`). Raw art lives under `art-src/`, which git ignores (spec section 13: only processed assets are committed).
-- **Output:** `<outDir>/<frame>.png` plus `frames.json`, which records the source sheet, label, cut rectangle, scale and floor line of every frame.
+- **Output:** `<outDir>/<frame>.png` plus `frames.json`, which records the source sheet, label, cut rectangle, scale and floor line of every frame, and its `anchor`: the pixel that goes on the fighter's position. Standing poses with both feet down are anchored by the back foot (so punches stay planted); other poses by the body's thickest column.
 - **`--preview`:** writes one contact sheet per input sheet, every frame on a checkerboard with its name, for a quick visual check.
 
 What it does to each sheet:
@@ -55,3 +55,17 @@ Cut from 8 sheets on 2026-12-05 into `public/assets/fighters/mohawk-man/`: 102 f
 - Portrait
 
 Some names differ from the brief's frame list because the art has different groups: `hit-light`/`hit-heavy` instead of `hit-high`, `getup_01`–`03` instead of `knockdown_03`–`04`, plus `block-hit` and `downed`. The art import in Milestone 3 should follow these files.
+
+### In the game
+
+The game loads `frames.json` and draws these sprites in place of the placeholder figure (`src/render/sprites.ts`). Which frame shows when is decided in `src/render/poses.ts` (actions such as walking, getting hit or getting up) and `src/render/art/mohawk-man.ts` (which frames play during each move's startup, active and recovery). Frames not drawn yet borrow a stand-in pose, listed in that file:
+
+| Not drawn yet | Stand-in |
+|---|---|
+| Crouching heavy punch | `rising-chop_02`, `rising-chop_03`, then `crouch-medium-punch_01` |
+| Crouching heavy kick | the crouching medium kick |
+| Crouching block / hit | `crouch_02` / `crouch_01` |
+| Karate Wave | `stand-heavy-punch_02`, `_03` (the fireball is still drawn by code) |
+| Thousand Chops | `win_02`, then the chop and the strong punch alternating |
+
+When the real frames arrive, cut them with this tool and they replace the stand-ins automatically.

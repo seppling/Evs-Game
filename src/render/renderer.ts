@@ -2,10 +2,11 @@ import { CAMERA_HEIGHT, CAMERA_WIDTH, SUB } from '../engine/constants';
 import { activeHitbox, hurtboxes } from '../engine/fighter';
 import { worldBox } from '../engine/geometry';
 import { cameraX } from '../engine/space';
-import type { Box, Defs, FighterDef, FighterState, GameEvent, MatchState, ProjectileState } from '../engine/types';
+import type { Box, Defs, FighterDef, FighterState, GameEvent, MatchState, PlayerIndex, ProjectileState } from '../engine/types';
 import { Effects } from './effects';
 import { ComboDisplay, drawHud, HealthTrail } from './hud';
 import { placeholderShapes, type Shape } from './placeholder';
+import type { FighterArt } from './sprites';
 import { computeViewport, FLOOR_Y, type Viewport } from './viewport';
 
 const FLOOR_LINE_SPACING = 120;
@@ -18,6 +19,8 @@ export class Renderer {
   /** combos[i] = the combo player i is landing (read from the other fighter). */
   private combos: [ComboDisplay, ComboDisplay] = [new ComboDisplay(), new ComboDisplay()];
   private lastTick = -1;
+  /** Sprites for each player's fighter; null draws the placeholder figure. */
+  private art: [FighterArt | null, FighterArt | null] = [null, null];
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext('2d');
@@ -32,6 +35,8 @@ export class Renderer {
     this.canvas.width = this.vp.pixelWidth;
     this.canvas.height = this.vp.pixelHeight;
   }
+
+  setArt(player: PlayerIndex, art: FighterArt | null): void { this.art[player] = art; }
 
   addEvents(events: GameEvent[]): void { this.effects.add(events); }
   tickEffects(): void { this.effects.tick(); }
@@ -69,9 +74,11 @@ export class Renderer {
     for (const f of s.fighters) this.drawShadow(ctx, f, camX);
     // Draw the fighter who is attacking on top.
     const order = s.fighters[1].action === 'attack' ? [0, 1] : [1, 0];
-    for (const i of order) this.drawFighter(ctx, s.fighters[i]!, defs[i]!, camX);
+    const drewArt = [false, false];
+    for (const i of order) drewArt[i] = this.drawFighter(ctx, s.fighters[i]!, defs[i]!, camX, this.art[i]!);
     for (const p of s.projectiles) this.drawProjectile(ctx, p, defs, camX);
-    s.fighters.forEach((f, i) => { if (f.action === 'dizzy') this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick); });
+    // Sprite art draws its own dizzy stars.
+    s.fighters.forEach((f, i) => { if (f.action === 'dizzy' && !drewArt[i]) this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick); });
     this.effects.draw(ctx, camX);
     drawHud(ctx, s, defs, [this.trails[0].value, this.trails[1].value], [this.combos[0].shown, this.combos[1].shown]);
     if (s.freeze) {
@@ -169,7 +176,25 @@ export class Renderer {
     ctx.fill();
   }
 
-  private drawFighter(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number): void {
+  /** Draws the fighter's sprite, or the placeholder figure when there is none. Returns whether a sprite was drawn. */
+  private drawFighter(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number, art: FighterArt | null): boolean {
+    const sprite = art?.spriteFor(f, def);
+    if (art && sprite) {
+      const k = art.unitsPerPixel;
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.translate(f.x / SUB - camX, FLOOR_Y - f.y / SUB);
+      ctx.scale(f.facing * k, k);
+      ctx.drawImage(sprite.image, -sprite.anchorX, -sprite.anchorY);
+      ctx.restore();
+      return true;
+    }
+    this.drawPlaceholder(ctx, f, def, camX);
+    return false;
+  }
+
+  private drawPlaceholder(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number): void {
     const shapes = placeholderShapes(f, def);
     ctx.save();
     ctx.lineWidth = 3;

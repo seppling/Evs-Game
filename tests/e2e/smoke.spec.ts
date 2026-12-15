@@ -30,3 +30,11 @@ test('a keyboard quarter-circle + punch throws a Karate Wave', async ({ page }) 
   await expect.poll(() => page.evaluate(() => (window as any).__evs.state().projectiles.length), { timeout: 2000 }).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('Mohawk Man loads his sprite art; a fighter without art keeps the placeholder', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/?p1=mohawk-man&p2=spin-kicker');
+  await expect.poll(() => page.evaluate(() => (window as any).__evs.art()), { timeout: 5000 }).toEqual([true, false]);
+  expect(errors).toEqual([]);
+});

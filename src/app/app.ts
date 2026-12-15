@@ -4,6 +4,7 @@ import type { Defs, MatchState, PlayerIndex } from '../engine/types';
 import { getFighter } from '../fighters/index';
 import { DeviceManager, type GamepadLike } from '../input/devices';
 import { Renderer } from '../render/renderer';
+import { FighterArt } from '../render/sprites';
 import { advanceClock } from './clock';
 import type { Setup } from './setup';
 import { specialEdges } from './title';
@@ -24,12 +25,21 @@ export class App {
   private tickTimes: number[] = [];
   private easy: [boolean, boolean];
   private prevButtons: [number, number] = [0, 0];
+  /** Which players' fighters are drawn with sprite art (read by the end-to-end tests). */
+  readonly artLoaded: [boolean, boolean] = [false, false];
 
   constructor(canvas: HTMLCanvasElement, private readonly win: Window, private readonly setup: Setup) {
     this.defs = [getFighter(setup.p1)!, getFighter(setup.p2)!];
     this.easy = [...setup.config.easy] as [boolean, boolean];
     this.devices = new DeviceManager(win, () => this.readPads());
     this.renderer = new Renderer(canvas);
+    // Fighters show their placeholder figure until (or unless) their art loads.
+    this.defs.forEach((def, i) => {
+      void FighterArt.load(def).then((art) => {
+        this.renderer.setArt(i as PlayerIndex, art);
+        this.artLoaded[i] = art !== null;
+      });
+    });
     const resize = () => this.renderer.resize(win.innerWidth, win.innerHeight, win.devicePixelRatio || 1);
     resize();
     win.addEventListener('resize', resize);
