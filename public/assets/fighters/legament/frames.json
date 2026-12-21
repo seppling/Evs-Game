@@ -1,0 +1,1792 @@
+{
+  "fighter": "legament",
+  "note": "rect is where the frame was cut from its sheet, before scaling by scale. anchor is the point [x, y] in the saved image that goes on the fighter's position: x is the body (or a layout override), y the bottom of the figure.",
+  "frames": {
+    "reference-front": {
+      "file": "reference-front.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        98,
+        332,
+        209,
+        281
+      ],
+      "scale": 1.0364,
+      "size": [
+        217,
+        291
+      ],
+      "anchor": [
+        113,
+        289
+      ]
+    },
+    "reference-side": {
+      "file": "reference-side.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        391,
+        334,
+        146,
+        280
+      ],
+      "scale": 1.0364,
+      "size": [
+        151,
+        290
+      ],
+      "anchor": [
+        100,
+        288
+      ]
+    },
+    "reference-back": {
+      "file": "reference-back.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        671,
+        332,
+        203,
+        281
+      ],
+      "scale": 1.0364,
+      "size": [
+        210,
+        291
+      ],
+      "anchor": [
+        136,
+        289
+      ]
+    },
+    "reference-side-2": {
+      "file": "reference-side-2.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        1017,
+        334,
+        134,
+        279
+      ],
+      "scale": 1.0364,
+      "size": [
+        139,
+        289
+      ],
+      "anchor": [
+        52,
+        287
+      ]
+    },
+    "intro_01": {
+      "file": "intro_01.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        92,
+        685,
+        168,
+        224
+      ],
+      "scale": 1.0364,
+      "size": [
+        174,
+        232
+      ],
+      "anchor": [
+        94,
+        230
+      ]
+    },
+    "intro_02": {
+      "file": "intro_02.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        361,
+        685,
+        183,
+        224
+      ],
+      "scale": 1.0364,
+      "size": [
+        190,
+        232
+      ],
+      "anchor": [
+        83,
+        230
+      ]
+    },
+    "intro_03": {
+      "file": "intro_03.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        651,
+        680,
+        227,
+        229
+      ],
+      "scale": 1.0364,
+      "size": [
+        235,
+        237
+      ],
+      "anchor": [
+        107,
+        235
+      ]
+    },
+    "intro_04": {
+      "file": "intro_04.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        936,
+        689,
+        228,
+        220
+      ],
+      "scale": 1.0364,
+      "size": [
+        236,
+        228
+      ],
+      "anchor": [
+        137,
+        226
+      ]
+    },
+    "win_01": {
+      "file": "win_01.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        102,
+        982,
+        214,
+        249
+      ],
+      "scale": 0.9327,
+      "size": [
+        200,
+        232
+      ],
+      "anchor": [
+        120,
+        230
+      ]
+    },
+    "win_02": {
+      "file": "win_02.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        447,
+        982,
+        286,
+        249
+      ],
+      "scale": 0.9327,
+      "size": [
+        267,
+        232
+      ],
+      "anchor": [
+        146,
+        230
+      ]
+    },
+    "win_03": {
+      "file": "win_03.png",
+      "sheet": "3-reference-intro-victory.webp",
+      "rect": [
+        851,
+        978,
+        294,
+        251
+      ],
+      "scale": 0.9327,
+      "size": [
+        274,
+        234
+      ],
+      "anchor": [
+        117,
+        232
+      ]
+    },
+    "idle_01": {
+      "file": "idle_01.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        150,
+        125,
+        175,
+        232
+      ],
+      "scale": 1.0,
+      "size": [
+        175,
+        232
+      ],
+      "anchor": [
+        94,
+        230
+      ]
+    },
+    "idle_02": {
+      "file": "idle_02.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        528,
+        123,
+        185,
+        234
+      ],
+      "scale": 1.0,
+      "size": [
+        185,
+        234
+      ],
+      "anchor": [
+        96,
+        232
+      ]
+    },
+    "idle_03": {
+      "file": "idle_03.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        902,
+        124,
+        200,
+        233
+      ],
+      "scale": 1.0,
+      "size": [
+        200,
+        233
+      ],
+      "anchor": [
+        128,
+        231
+      ]
+    },
+    "walk_01": {
+      "file": "walk_01.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        111,
+        427,
+        174,
+        229
+      ],
+      "scale": 1.0,
+      "size": [
+        174,
+        229
+      ],
+      "anchor": [
+        116,
+        227
+      ]
+    },
+    "walk_02": {
+      "file": "walk_02.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        388,
+        428,
+        194,
+        227
+      ],
+      "scale": 1.0,
+      "size": [
+        194,
+        227
+      ],
+      "anchor": [
+        133,
+        225
+      ]
+    },
+    "walk_03": {
+      "file": "walk_03.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        695,
+        428,
+        182,
+        226
+      ],
+      "scale": 1.0,
+      "size": [
+        182,
+        226
+      ],
+      "anchor": [
+        113,
+        224
+      ]
+    },
+    "walk_04": {
+      "file": "walk_04.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        1003,
+        427,
+        158,
+        225
+      ],
+      "scale": 1.0,
+      "size": [
+        158,
+        225
+      ],
+      "anchor": [
+        112,
+        223
+      ]
+    },
+    "crouch_01": {
+      "file": "crouch_01.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        25,
+        762,
+        207,
+        174
+      ],
+      "scale": 1.0,
+      "size": [
+        207,
+        174
+      ],
+      "anchor": [
+        150,
+        172
+      ]
+    },
+    "crouch_02": {
+      "file": "crouch_02.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        300,
+        757,
+        196,
+        179
+      ],
+      "scale": 1.0,
+      "size": [
+        196,
+        179
+      ],
+      "anchor": [
+        151,
+        177
+      ]
+    },
+    "jump_01": {
+      "file": "jump_01.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        578,
+        738,
+        170,
+        198
+      ],
+      "scale": 1.0,
+      "size": [
+        170,
+        198
+      ],
+      "anchor": [
+        122,
+        196
+      ]
+    },
+    "jump_02": {
+      "file": "jump_02.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        811,
+        719,
+        167,
+        153
+      ],
+      "scale": 1.0,
+      "size": [
+        167,
+        153
+      ],
+      "anchor": [
+        103,
+        151
+      ]
+    },
+    "jump_03": {
+      "file": "jump_03.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        1037,
+        762,
+        163,
+        175
+      ],
+      "scale": 1.0,
+      "size": [
+        163,
+        175
+      ],
+      "anchor": [
+        112,
+        173
+      ]
+    },
+    "jump-flip_01": {
+      "file": "jump-flip_01.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        272,
+        1021,
+        180,
+        160
+      ],
+      "scale": 1.0,
+      "size": [
+        180,
+        160
+      ],
+      "anchor": [
+        114,
+        158
+      ]
+    },
+    "jump-flip_02": {
+      "file": "jump-flip_02.png",
+      "sheet": "4-movement.webp",
+      "rect": [
+        802,
+        1033,
+        191,
+        184
+      ],
+      "scale": 1.0,
+      "size": [
+        191,
+        184
+      ],
+      "anchor": [
+        95,
+        182
+      ]
+    },
+    "stand-light-punch_01": {
+      "file": "stand-light-punch_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        22,
+        176,
+        122,
+        150
+      ],
+      "scale": 1.6397,
+      "size": [
+        200,
+        246
+      ],
+      "anchor": [
+        129,
+        243
+      ]
+    },
+    "stand-light-punch_02": {
+      "file": "stand-light-punch_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        148,
+        178,
+        117,
+        148
+      ],
+      "scale": 1.6397,
+      "size": [
+        192,
+        243
+      ],
+      "anchor": [
+        120,
+        240
+      ]
+    },
+    "stand-light-punch_03": {
+      "file": "stand-light-punch_03.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        265,
+        176,
+        144,
+        150
+      ],
+      "scale": 1.6397,
+      "size": [
+        236,
+        246
+      ],
+      "anchor": [
+        128,
+        243
+      ]
+    },
+    "stand-medium-punch_01": {
+      "file": "stand-medium-punch_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        434,
+        177,
+        118,
+        149
+      ],
+      "scale": 1.6397,
+      "size": [
+        193,
+        244
+      ],
+      "anchor": [
+        136,
+        241
+      ]
+    },
+    "stand-medium-punch_02": {
+      "file": "stand-medium-punch_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        555,
+        176,
+        140,
+        150
+      ],
+      "scale": 1.6397,
+      "size": [
+        230,
+        246
+      ],
+      "anchor": [
+        130,
+        243
+      ]
+    },
+    "stand-medium-punch_03": {
+      "file": "stand-medium-punch_03.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        676,
+        178,
+        143,
+        148
+      ],
+      "scale": 1.6397,
+      "size": [
+        234,
+        243
+      ],
+      "anchor": [
+        142,
+        240
+      ]
+    },
+    "stand-heavy-punch_01": {
+      "file": "stand-heavy-punch_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        835,
+        179,
+        127,
+        147
+      ],
+      "scale": 1.6397,
+      "size": [
+        208,
+        241
+      ],
+      "anchor": [
+        136,
+        238
+      ]
+    },
+    "stand-heavy-punch_02": {
+      "file": "stand-heavy-punch_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        949,
+        178,
+        132,
+        148
+      ],
+      "scale": 1.6397,
+      "size": [
+        216,
+        243
+      ],
+      "anchor": [
+        159,
+        240
+      ]
+    },
+    "stand-heavy-punch_03": {
+      "file": "stand-heavy-punch_03.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        1081,
+        178,
+        153,
+        148
+      ],
+      "scale": 1.6397,
+      "size": [
+        251,
+        243
+      ],
+      "anchor": [
+        150,
+        240
+      ]
+    },
+    "stand-light-kick_01": {
+      "file": "stand-light-kick_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        38,
+        460,
+        144,
+        161
+      ],
+      "scale": 1.6397,
+      "size": [
+        236,
+        264
+      ],
+      "anchor": [
+        120,
+        261
+      ]
+    },
+    "stand-light-kick_02": {
+      "file": "stand-light-kick_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        206,
+        454,
+        127,
+        167
+      ],
+      "scale": 1.6397,
+      "size": [
+        208,
+        274
+      ],
+      "anchor": [
+        108,
+        271
+      ]
+    },
+    "stand-medium-kick_01": {
+      "file": "stand-medium-kick_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        424,
+        461,
+        123,
+        160
+      ],
+      "scale": 1.6397,
+      "size": [
+        202,
+        262
+      ],
+      "anchor": [
+        100,
+        259
+      ]
+    },
+    "stand-medium-kick_02": {
+      "file": "stand-medium-kick_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        575,
+        454,
+        152,
+        167
+      ],
+      "scale": 1.6397,
+      "size": [
+        249,
+        274
+      ],
+      "anchor": [
+        99,
+        271
+      ]
+    },
+    "stand-heavy-kick_01": {
+      "file": "stand-heavy-kick_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        779,
+        460,
+        107,
+        161
+      ],
+      "scale": 1.6397,
+      "size": [
+        175,
+        264
+      ],
+      "anchor": [
+        108,
+        261
+      ]
+    },
+    "stand-heavy-kick_02": {
+      "file": "stand-heavy-kick_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        917,
+        452,
+        149,
+        170
+      ],
+      "scale": 1.6397,
+      "size": [
+        244,
+        279
+      ],
+      "anchor": [
+        99,
+        276
+      ]
+    },
+    "stand-heavy-kick_03": {
+      "file": "stand-heavy-kick_03.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        1072,
+        444,
+        149,
+        177
+      ],
+      "scale": 1.6397,
+      "size": [
+        244,
+        290
+      ],
+      "anchor": [
+        102,
+        287
+      ]
+    },
+    "crouch-light-punch_01": {
+      "file": "crouch-light-punch_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        43,
+        755,
+        136,
+        129
+      ],
+      "scale": 1.6397,
+      "size": [
+        223,
+        212
+      ],
+      "anchor": [
+        152,
+        209
+      ]
+    },
+    "crouch-light-punch_02": {
+      "file": "crouch-light-punch_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        207,
+        753,
+        149,
+        131
+      ],
+      "scale": 1.6397,
+      "size": [
+        244,
+        215
+      ],
+      "anchor": [
+        151,
+        212
+      ]
+    },
+    "crouch-medium-punch_01": {
+      "file": "crouch-medium-punch_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        443,
+        755,
+        142,
+        129
+      ],
+      "scale": 1.6397,
+      "size": [
+        233,
+        212
+      ],
+      "anchor": [
+        161,
+        209
+      ]
+    },
+    "crouch-medium-punch_02": {
+      "file": "crouch-medium-punch_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        597,
+        754,
+        169,
+        130
+      ],
+      "scale": 1.6397,
+      "size": [
+        277,
+        213
+      ],
+      "anchor": [
+        169,
+        210
+      ]
+    },
+    "crouch-heavy-punch_01": {
+      "file": "crouch-heavy-punch_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        854,
+        757,
+        144,
+        127
+      ],
+      "scale": 1.6397,
+      "size": [
+        236,
+        208
+      ],
+      "anchor": [
+        168,
+        205
+      ]
+    },
+    "crouch-heavy-punch_02": {
+      "file": "crouch-heavy-punch_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        1017,
+        760,
+        195,
+        124
+      ],
+      "scale": 1.6397,
+      "size": [
+        320,
+        203
+      ],
+      "anchor": [
+        207,
+        200
+      ]
+    },
+    "crouch-light-kick_01": {
+      "file": "crouch-light-kick_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        26,
+        1034,
+        132,
+        139
+      ],
+      "scale": 1.6397,
+      "size": [
+        216,
+        228
+      ],
+      "anchor": [
+        152,
+        225
+      ]
+    },
+    "crouch-light-kick_02": {
+      "file": "crouch-light-kick_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        169,
+        1036,
+        180,
+        137
+      ],
+      "scale": 1.6397,
+      "size": [
+        295,
+        225
+      ],
+      "anchor": [
+        166,
+        222
+      ]
+    },
+    "crouch-medium-kick_01": {
+      "file": "crouch-medium-kick_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        385,
+        1035,
+        132,
+        138
+      ],
+      "scale": 1.6397,
+      "size": [
+        216,
+        226
+      ],
+      "anchor": [
+        154,
+        223
+      ]
+    },
+    "crouch-medium-kick_02": {
+      "file": "crouch-medium-kick_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        535,
+        1034,
+        178,
+        139
+      ],
+      "scale": 1.6397,
+      "size": [
+        292,
+        228
+      ],
+      "anchor": [
+        156,
+        225
+      ]
+    },
+    "crouch-heavy-kick_01": {
+      "file": "crouch-heavy-kick_01.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        739,
+        1033,
+        132,
+        140
+      ],
+      "scale": 1.6397,
+      "size": [
+        216,
+        230
+      ],
+      "anchor": [
+        154,
+        227
+      ]
+    },
+    "crouch-heavy-kick_02": {
+      "file": "crouch-heavy-kick_02.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        876,
+        1036,
+        178,
+        137
+      ],
+      "scale": 1.6397,
+      "size": [
+        292,
+        225
+      ],
+      "anchor": [
+        155,
+        222
+      ]
+    },
+    "crouch-heavy-kick_03": {
+      "file": "crouch-heavy-kick_03.png",
+      "sheet": "5-standing-crouching-attacks.webp",
+      "rect": [
+        1046,
+        1040,
+        183,
+        133
+      ],
+      "scale": 1.6397,
+      "size": [
+        300,
+        218
+      ],
+      "anchor": [
+        168,
+        215
+      ]
+    },
+    "jump-punch_01": {
+      "file": "jump-punch_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        26,
+        183,
+        165,
+        181
+      ],
+      "scale": 1.2128,
+      "size": [
+        200,
+        220
+      ],
+      "anchor": [
+        124,
+        218
+      ]
+    },
+    "jump-punch_02": {
+      "file": "jump-punch_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        193,
+        188,
+        185,
+        175
+      ],
+      "scale": 1.2128,
+      "size": [
+        224,
+        212
+      ],
+      "anchor": [
+        122,
+        210
+      ]
+    },
+    "jump-kick_01": {
+      "file": "jump-kick_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        408,
+        181,
+        140,
+        183
+      ],
+      "scale": 1.2128,
+      "size": [
+        170,
+        222
+      ],
+      "anchor": [
+        84,
+        220
+      ]
+    },
+    "jump-kick_02": {
+      "file": "jump-kick_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        560,
+        185,
+        173,
+        174
+      ],
+      "scale": 1.2128,
+      "size": [
+        210,
+        211
+      ],
+      "anchor": [
+        98,
+        209
+      ]
+    },
+    "jump-heavy-kick_01": {
+      "file": "jump-heavy-kick_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        755,
+        184,
+        118,
+        182
+      ],
+      "scale": 1.2128,
+      "size": [
+        143,
+        221
+      ],
+      "anchor": [
+        84,
+        219
+      ]
+    },
+    "jump-heavy-kick_02": {
+      "file": "jump-heavy-kick_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        882,
+        187,
+        153,
+        162
+      ],
+      "scale": 1.2128,
+      "size": [
+        186,
+        196
+      ],
+      "anchor": [
+        112,
+        194
+      ]
+    },
+    "jump-heavy-kick_03": {
+      "file": "jump-heavy-kick_03.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        1043,
+        192,
+        189,
+        145
+      ],
+      "scale": 1.2128,
+      "size": [
+        229,
+        176
+      ],
+      "anchor": [
+        108,
+        174
+      ]
+    },
+    "throw_01": {
+      "file": "throw_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        131,
+        494,
+        204,
+        192
+      ],
+      "scale": 1.2128,
+      "size": [
+        247,
+        233
+      ],
+      "anchor": [
+        172,
+        231
+      ]
+    },
+    "throw_02": {
+      "file": "throw_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        510,
+        485,
+        204,
+        198
+      ],
+      "scale": 1.2128,
+      "size": [
+        247,
+        240
+      ],
+      "anchor": [
+        178,
+        238
+      ]
+    },
+    "throw_03": {
+      "file": "throw_03.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        893,
+        488,
+        243,
+        198
+      ],
+      "scale": 1.2128,
+      "size": [
+        295,
+        240
+      ],
+      "anchor": [
+        181,
+        238
+      ]
+    },
+    "alt/jump-punch_01": {
+      "file": "alt/jump-punch_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        40,
+        836,
+        175,
+        193
+      ],
+      "scale": 1.2128,
+      "size": [
+        212,
+        234
+      ],
+      "anchor": [
+        134,
+        232
+      ]
+    },
+    "alt/jump-punch_02": {
+      "file": "alt/jump-punch_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        217,
+        842,
+        183,
+        186
+      ],
+      "scale": 1.2128,
+      "size": [
+        222,
+        226
+      ],
+      "anchor": [
+        117,
+        224
+      ]
+    },
+    "alt/jump-kick_01": {
+      "file": "alt/jump-kick_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        433,
+        837,
+        159,
+        180
+      ],
+      "scale": 1.2128,
+      "size": [
+        193,
+        218
+      ],
+      "anchor": [
+        115,
+        216
+      ]
+    },
+    "alt/jump-kick_02": {
+      "file": "alt/jump-kick_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        609,
+        836,
+        182,
+        188
+      ],
+      "scale": 1.2128,
+      "size": [
+        221,
+        228
+      ],
+      "anchor": [
+        97,
+        226
+      ]
+    },
+    "alt/jump-heavy-kick_01": {
+      "file": "alt/jump-heavy-kick_01.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        829,
+        838,
+        135,
+        186
+      ],
+      "scale": 1.2128,
+      "size": [
+        164,
+        226
+      ],
+      "anchor": [
+        99,
+        224
+      ]
+    },
+    "alt/jump-heavy-kick_02": {
+      "file": "alt/jump-heavy-kick_02.png",
+      "sheet": "6-jumping-attacks-throw.webp",
+      "rect": [
+        969,
+        836,
+        243,
+        178
+      ],
+      "scale": 1.2128,
+      "size": [
+        295,
+        216
+      ],
+      "anchor": [
+        126,
+        214
+      ]
+    },
+    "hit-high_01": {
+      "file": "hit-high_01.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        57,
+        152,
+        221,
+        259
+      ],
+      "scale": 0.958,
+      "size": [
+        212,
+        248
+      ],
+      "anchor": [
+        83,
+        246
+      ]
+    },
+    "hit-high_02": {
+      "file": "hit-high_02.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        318,
+        156,
+        249,
+        255
+      ],
+      "scale": 0.958,
+      "size": [
+        239,
+        244
+      ],
+      "anchor": [
+        121,
+        242
+      ]
+    },
+    "hit-low_01": {
+      "file": "hit-low_01.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        655,
+        201,
+        220,
+        210
+      ],
+      "scale": 0.958,
+      "size": [
+        211,
+        201
+      ],
+      "anchor": [
+        168,
+        199
+      ]
+    },
+    "hit-low_02": {
+      "file": "hit-low_02.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        936,
+        238,
+        228,
+        175
+      ],
+      "scale": 0.958,
+      "size": [
+        218,
+        168
+      ],
+      "anchor": [
+        174,
+        166
+      ]
+    },
+    "block-stand_01": {
+      "file": "block-stand_01.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        35,
+        523,
+        198,
+        242
+      ],
+      "scale": 0.958,
+      "size": [
+        190,
+        232
+      ],
+      "anchor": [
+        128,
+        230
+      ]
+    },
+    "block-stand_02": {
+      "file": "block-stand_02.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        267,
+        521,
+        181,
+        244
+      ],
+      "scale": 0.958,
+      "size": [
+        173,
+        234
+      ],
+      "anchor": [
+        127,
+        232
+      ]
+    },
+    "knockdown_01": {
+      "file": "knockdown_01.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        513,
+        562,
+        193,
+        168
+      ],
+      "scale": 0.958,
+      "size": [
+        185,
+        161
+      ],
+      "anchor": [
+        96,
+        159
+      ]
+    },
+    "knockdown_02": {
+      "file": "knockdown_02.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        742,
+        620,
+        211,
+        142
+      ],
+      "scale": 0.958,
+      "size": [
+        202,
+        136
+      ],
+      "anchor": [
+        54,
+        134
+      ]
+    },
+    "knockdown_03": {
+      "file": "knockdown_03.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        979,
+        678,
+        239,
+        88
+      ],
+      "scale": 0.958,
+      "size": [
+        229,
+        84
+      ],
+      "anchor": [
+        169,
+        82
+      ]
+    },
+    "getup_01": {
+      "file": "getup_01.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        93,
+        1030,
+        281,
+        115
+      ],
+      "scale": 0.958,
+      "size": [
+        269,
+        110
+      ],
+      "anchor": [
+        202,
+        108
+      ]
+    },
+    "getup_02": {
+      "file": "getup_02.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        496,
+        954,
+        258,
+        191
+      ],
+      "scale": 0.958,
+      "size": [
+        247,
+        183
+      ],
+      "anchor": [
+        151,
+        181
+      ]
+    },
+    "getup_03": {
+      "file": "getup_03.png",
+      "sheet": "7-hit-block-knockdown.webp",
+      "rect": [
+        885,
+        882,
+        235,
+        260
+      ],
+      "scale": 0.958,
+      "size": [
+        225,
+        249
+      ],
+      "anchor": [
+        156,
+        247
+      ]
+    },
+    "fire-chop_01": {
+      "file": "fire-chop_01.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        232,
+        160,
+        235,
+        190
+      ],
+      "scale": 1.116,
+      "size": [
+        262,
+        212
+      ],
+      "anchor": [
+        207,
+        210
+      ]
+    },
+    "fire-chop_02": {
+      "file": "fire-chop_02.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        540,
+        111,
+        276,
+        237
+      ],
+      "scale": 1.116,
+      "size": [
+        308,
+        264
+      ],
+      "anchor": [
+        144,
+        262
+      ]
+    },
+    "fire-chop_03": {
+      "file": "fire-chop_03.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        863,
+        89,
+        329,
+        262
+      ],
+      "scale": 1.116,
+      "size": [
+        367,
+        292
+      ],
+      "anchor": [
+        144,
+        290
+      ]
+    },
+    "water-wave_01": {
+      "file": "water-wave_01.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        223,
+        426,
+        212,
+        194
+      ],
+      "scale": 1.116,
+      "size": [
+        237,
+        217
+      ],
+      "anchor": [
+        155,
+        215
+      ]
+    },
+    "water-wave_02": {
+      "file": "water-wave_02.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        473,
+        427,
+        313,
+        191
+      ],
+      "scale": 1.116,
+      "size": [
+        349,
+        213
+      ],
+      "anchor": [
+        152,
+        211
+      ]
+    },
+    "water-wave_03": {
+      "file": "water-wave_03.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        792,
+        412,
+        438,
+        205
+      ],
+      "scale": 1.116,
+      "size": [
+        489,
+        229
+      ],
+      "anchor": [
+        159,
+        227
+      ]
+    },
+    "bolt-strike_01": {
+      "file": "bolt-strike_01.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        222,
+        692,
+        221,
+        220
+      ],
+      "scale": 1.116,
+      "size": [
+        247,
+        246
+      ],
+      "anchor": [
+        138,
+        244
+      ]
+    },
+    "bolt-strike_02": {
+      "file": "bolt-strike_02.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        494,
+        654,
+        239,
+        257
+      ],
+      "scale": 1.116,
+      "size": [
+        267,
+        287
+      ],
+      "anchor": [
+        96,
+        285
+      ]
+    },
+    "bolt-strike_03": {
+      "file": "bolt-strike_03.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        749,
+        713,
+        489,
+        198
+      ],
+      "scale": 1.116,
+      "size": [
+        546,
+        221
+      ],
+      "anchor": [
+        165,
+        219
+      ]
+    },
+    "vine-grasp_01": {
+      "file": "vine-grasp_01.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        209,
+        1028,
+        255,
+        169
+      ],
+      "scale": 1.116,
+      "size": [
+        285,
+        189
+      ],
+      "anchor": [
+        151,
+        187
+      ]
+    },
+    "vine-grasp_02": {
+      "file": "vine-grasp_02.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        468,
+        955,
+        324,
+        243
+      ],
+      "scale": 1.116,
+      "size": [
+        362,
+        271
+      ],
+      "anchor": [
+        153,
+        269
+      ]
+    },
+    "vine-grasp_03": {
+      "file": "vine-grasp_03.png",
+      "sheet": "8-elemental-specials.webp",
+      "rect": [
+        763,
+        997,
+        474,
+        201
+      ],
+      "scale": 1.116,
+      "size": [
+        529,
+        224
+      ],
+      "anchor": [
+        146,
+        222
+      ]
+    }
+  }
+}

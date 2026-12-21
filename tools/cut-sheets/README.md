@@ -71,3 +71,35 @@ The game loads `frames.json` and draws these sprites in place of the placeholder
 | Thousand Chops | `win_02`, then the chop and the strong punch alternating |
 
 When the real frames arrive, cut them with this tool and they replace the stand-ins automatically.
+
+# Panel sheet cutter
+
+Some sheets come as framed panels instead: a dark background, each animation in its own panel with a glowing magenta border and a title bar. `cut_panels.py` cuts those.
+
+```bash
+python3 tools/cut-sheets/cut_panels.py tools/cut-sheets/legament.json --preview /tmp/preview
+```
+
+What it does to each sheet:
+1. Finds the panels: dark areas walled in by the magenta borders, in reading order (top to bottom, then left to right).
+2. Finds the figures in each panel, ignoring small labels such as "LIGHT (1–3)". Two figures that touch are split at the thinnest point between them, and any piece left on the wrong side (a foot or fist reaching across) goes back to the figure it is attached to.
+3. Cuts each figure out of the dark background, keeping its black outline and any effects drawn with it (fire, water, lightning, vines). A sheet with `"dropDetached"` drops loose pieces, such as the "impact" lines beside a fighter getting hit.
+4. Scales and anchors like `cut_sheets.py`: `sameSizeAs`, then `sizeFix` and `groupSizeFix`. The anchor's x is the densest column of the body itself, leaving out the cape, fur and effect colours; `"anchorX"` can override it for one frame (a fraction of the frame's width).
+
+The layout lists each sheet's panels in reading order, and each panel's groups left to right as `[file name, frame count]`. `{ "skip": true }` ignores a panel (e.g. an icon), and `"outDir"` on a panel saves it as an alternate.
+
+## Legament
+
+Cut from 6 panel sheets on 2026-12-21 into `public/assets/fighters/legament/`: 84 frames and 4 reference views, plus 6 alternates in `alt/`. Sheets 1 and 2 (wide) repeat the reference, intro and victory art of sheet 3 and are not used. Sizes were matched with `idle_01` by template-matching his crown: victory ×0.9, standing and crouching attacks ×1.05, specials ×0.93.
+
+| Sheet | Files |
+|---|---|
+| Reference, Intro 1–4, Victory 1–3 | `reference-front`, `reference-side`, `reference-back`, `reference-side-2`, `intro_01`–`04`, `win_01`–`03` |
+| Idle, Walk, Crouch, Jump, Jump Flip | `idle_01`–`03`, `walk_01`–`04`, `crouch_01`–`02`, `jump_01`–`03`, `jump-flip_01`–`02` |
+| Standing punches / kicks | `stand-light-punch_01`–`03`, `stand-medium-punch_01`–`03`, `stand-heavy-punch_01`–`03`, `stand-light-kick_01`–`02`, `stand-medium-kick_01`–`02`, `stand-heavy-kick_01`–`03` |
+| Crouching punches / kicks | `crouch-light-punch_01`–`02`, `crouch-medium-punch_01`–`02`, `crouch-heavy-punch_01`–`02`, `crouch-light-kick_01`–`02`, `crouch-medium-kick_01`–`02`, `crouch-heavy-kick_01`–`03` |
+| Jumping attacks, Throw | `jump-punch_01`–`02`, `jump-kick_01`–`02`, `jump-heavy-kick_01`–`03`, `throw_01`–`03` (a second set of jumping attacks is in `alt/`) |
+| Hit high / low, Block, Knockdown, Get up | `hit-high_01`–`02`, `hit-low_01`–`02`, `block-stand_01`–`02`, `knockdown_01`–`03`, `getup_01`–`03` |
+| Elemental specials | `fire-chop_01`–`03`, `water-wave_01`–`03`, `bolt-strike_01`–`03`, `vine-grasp_01`–`03` (the effects are part of the frames) |
+
+**Not drawn yet** (stand-ins are listed in `src/render/art/legament.ts`): dizzy, lose, jumping heavy punch, crouching block and block hit, the super (Elemental Storm plays the four element frames), and a portrait. His normals use hitboxes measured from this art (`normalHitboxes` in `src/fighters/legament.ts`), because his arms and legs reach less far than the shared template's.

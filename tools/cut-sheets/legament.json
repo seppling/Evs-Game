@@ -1,0 +1,80 @@
+{
+  "fighter": "legament",
+  "sheetsDir": "art-src/legament/sheets",
+  "outDir": "public/assets/fighters/legament",
+  "note": "Panel sheets (cut_panels.py). Each sheet lists its panels in reading order (top to bottom, then left to right); each panel lists its groups left to right as [file name, frame count]. A count of 0 saves a single frame with no _NN number. Sheets 1 and 2 (wide) repeat the reference, intro and victory art of sheet 3 and are not used. Sheet 6's second row of jumping attacks is an alternate set, saved in alt/.",
+  "sameSizeAs": {
+    "idle_01": ["idle_01", "intro_01", "stand-light-punch_01", "throw_01", "block-stand_01", "water-wave_01"]
+  },
+  "sizeNote": "sizeFix and groupSizeFix correct what the height match got wrong; set on 2026-12-21 by matching the crown (template matching, strong matches only) and comparing heads with idle_01.",
+  "groupSizeFix": { "win": 0.9 },
+  "anchorX": {},
+  "sheets": [
+    {
+      "file": "3-reference-intro-victory.webp",
+      "panels": [
+        { "groups": [["reference-front", 0], ["reference-side", 0], ["reference-back", 0], ["reference-side-2", 0]] },
+        { "groups": [["intro", 4]] },
+        { "groups": [["win", 3]] }
+      ]
+    },
+    {
+      "file": "4-movement.webp",
+      "panels": [
+        { "groups": [["idle", 3]] },
+        { "groups": [["walk", 4]] },
+        { "groups": [["crouch", 2]] },
+        { "groups": [["jump", 3]] },
+        { "groups": [["jump-flip", 2]] }
+      ]
+    },
+    {
+      "file": "5-standing-crouching-attacks.webp",
+      "sizeFix": 1.05,
+      "panels": [
+        { "groups": [["stand-light-punch", 3], ["stand-medium-punch", 3], ["stand-heavy-punch", 3]] },
+        { "groups": [["stand-light-kick", 2], ["stand-medium-kick", 2]] },
+        { "groups": [["stand-heavy-kick", 3]] },
+        { "groups": [["crouch-light-punch", 2], ["crouch-medium-punch", 2], ["crouch-heavy-punch", 2]] },
+        { "groups": [["crouch-light-kick", 2], ["crouch-medium-kick", 2], ["crouch-heavy-kick", 3]] }
+      ]
+    },
+    {
+      "file": "6-jumping-attacks-throw.webp",
+      "panels": [
+        { "groups": [["jump-punch", 2]] },
+        { "groups": [["jump-kick", 2]] },
+        { "groups": [["jump-heavy-kick", 3]] },
+        { "groups": [["throw", 3]] },
+        { "groups": [["jump-punch", 2]], "outDir": "alt" },
+        { "groups": [["jump-kick", 2]], "outDir": "alt" },
+        { "groups": [["jump-heavy-kick", 2]], "outDir": "alt" }
+      ]
+    },
+    {
+      "file": "7-hit-block-knockdown.webp",
+      "dropDetached": true,
+      "panels": [
+        { "groups": [["hit-high", 2]] },
+        { "groups": [["hit-low", 2]] },
+        { "groups": [["block-stand", 2]] },
+        { "groups": [["knockdown", 3]] },
+        { "groups": [["getup", 3]] }
+      ]
+    },
+    {
+      "file": "8-elemental-specials.webp",
+      "sizeFix": 0.93,
+      "panels": [
+        { "groups": [["fire-chop", 3]] },
+        { "skip": true },
+        { "groups": [["water-wave", 3]] },
+        { "skip": true },
+        { "groups": [["bolt-strike", 3]] },
+        { "skip": true },
+        { "groups": [["vine-grasp", 3]] },
+        { "skip": true }
+      ]
+    }
+  ]
+}
