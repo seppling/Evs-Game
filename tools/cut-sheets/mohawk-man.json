@@ -8,6 +8,8 @@
                 "block-stand_01", "getup_03", "mohawk-ram_01", "rising-chop_01"],
     "crouch_02": ["crouch_02", "crouch-light-punch_01", "crouch-light-kick_01"]
   },
+  "sizeNote": "sizeFix (per sheet) and groupSizeFix (per animation) shrink art that the height match left too big: the reference poses on those sheets are deep, wide stances, shorter than idle even when the figure is drawn larger. Measured on 2026-12-21 by comparing head sizes with idle_01 and stand-heavy-kick_01.",
+  "groupSizeFix": { "crouch": 0.92 },
   "sheets": [
     {
       "file": "1-reference-intro-win-lose.png",
@@ -51,6 +53,7 @@
     },
     {
       "file": "4-jumping-attacks-throw.png",
+      "sizeFix": 0.82,
       "rows": [
         [
           ["jump-punch", 3, "JUMPING PUNCH"],
@@ -78,6 +81,7 @@
     },
     {
       "file": "6-hit-block-knockdown-dizzy.png",
+      "sizeFix": 0.87,
       "rows": [
         [
           ["block-stand", 2, "BLOCK"],
@@ -95,6 +99,7 @@
     },
     {
       "file": "8-mohawk-ram-rising-chop.png",
+      "sizeFix": 0.80,
       "rows": [
         [
           ["mohawk-ram", 6, "MOHAWK RAM"]
@@ -106,6 +111,7 @@
     },
     {
       "file": "7-mohawk-ram-rising-chop-alt.png",
+      "sizeFix": 0.80,
       "outDir": "alt",
       "rows": [
         [

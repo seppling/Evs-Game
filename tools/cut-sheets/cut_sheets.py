@@ -322,26 +322,31 @@ def body_column(alpha, window=41):
     return float(np.argmax(np.convolve(cols, np.ones(window) / window, mode='same')))
 
 
-def feet(alpha):
-    """Top and bottom rows of the figure, and the x ranges of the shapes touching its floor line."""
-    solid = alpha > 128
-    rows = np.nonzero(solid.any(axis=1))[0]
-    top, bottom = int(rows.min()), int(rows.max())
-    xs = np.nonzero(solid[max(0, bottom - 10):bottom + 1].any(axis=0))[0]
-    runs = [r for r in np.split(xs, np.nonzero(np.diff(xs) > 6)[0] + 1) if len(r) >= 8]
-    return top, bottom, runs
+def belt_x(rgba):
+    """x of the centre of the black belt, the most reliable mark of where the body is in any
+    pose (standing, kicking, crouching, jumping or lying down). None if no belt is visible."""
+    dark = (rgba[..., 3] > 200) & (rgba[..., :3].max(axis=2) < 70)
+    # Opening removes the thin black outlines and keeps thick dark areas such as the belt.
+    thick = ndi.binary_opening(dark, np.ones((5, 5), dtype=bool))
+    labels, n = ndi.label(thick)
+    if n == 0:
+        return None
+    sizes = ndi.sum(thick, labels, range(1, n + 1))
+    if sizes.max() < 40:
+        return None
+    return float(np.nonzero(labels == int(np.argmax(sizes)) + 1)[1].mean())
 
 
-def anchor(alpha, stance_offset, standing_height):
+def anchor(rgba):
     """Where the fighter's position goes in this frame: [x, floor y] in image pixels.
-    Standing on both feet, the rear foot stays planted (punches lean in instead of
-    sliding). Otherwise (kicks, crouches, jumps, lying down) the body stays centred."""
-    top, bottom, runs = feet(alpha)
-    if len(runs) >= 2 and bottom + 1 - top >= 0.8 * standing_height:
-        x = runs[0].min() + stance_offset
-    else:
+    x is the belt, so the body stays over the fighter's collision boxes whatever the
+    legs and arms are doing; y is the bottom of the figure."""
+    alpha = rgba[..., 3]
+    rows = np.nonzero((alpha > 128).any(axis=1))[0]
+    x = belt_x(rgba)
+    if x is None:
         x = body_column(alpha)
-    return [int(round(x)), bottom + 1]
+    return [int(round(x)), int(rows.max()) + 1]
 
 
 def main():
@@ -365,9 +370,17 @@ def main():
 
     # The sheets were drawn at different sizes. On each sheet, frames in the same pose as
     # a target frame (layout "sameSizeAs") are measured against it, and the whole sheet
-    # is scaled by the median ratio.
+    # is scaled by the median ratio. Height can't tell a big figure in a deep, wide stance
+    # from a normal one standing taller, so a sheet's "sizeFix" (and "groupSizeFix" for one
+    # animation) corrects what the heights got wrong; those were set by comparing heads.
     def height(f):
         return f['img'].height - 2 * PAD
+
+    sheet_fix = {sh['file']: sh.get('sizeFix', 1.0) for sh in layout['sheets']}
+    group_fix = layout.get('groupSizeFix', {})
+
+    def fix(f):
+        return sheet_fix[f['sheet']] * group_fix.get(f['name'].rsplit('_', 1)[0], 1.0)
 
     main_frames = {f['name']: f for f in cut if not f['outDir']}
     factors = {}
@@ -375,30 +388,26 @@ def main():
         mine = {f['name']: f for f in cut if f['sheet'] == sheet['file']}
         ratios = []
         for target, poses in layout['sameSizeAs'].items():
-            ratios = [height(main_frames[target]) / height(mine[n]) for n in poses if n in mine]
+            t = main_frames[target]
+            ratios = [height(t) * fix(t) / height(mine[n]) for n in poses if n in mine]
             if ratios:
                 break
         factors[sheet['file']] = float(np.median(ratios)) if ratios else 1.0
-        print(f'  {sheet["file"]}: scale {factors[sheet["file"]]:.3f} from {len(ratios)} frames')
+        print(f'  {sheet["file"]}: scale {factors[sheet["file"]]:.3f} from {len(ratios)} frames'
+              + (f', size fix {sheet_fix[sheet["file"]]}' if sheet_fix[sheet['file']] != 1.0 else ''))
 
     manifest = {'fighter': layout['fighter'],
                 'note': 'rect is where the frame was cut from its sheet, before scaling by scale. '
                         "groundY is that sheet row's floor line, measured down from the top of the saved image. "
-                        "anchor is the point [x, y] in the saved image that goes on the fighter's position "
-                        '(y is the bottom of the figure).',
+                        "anchor is the point [x, y] in the saved image that goes on the fighter's position: "
+                        'x is the centre of the belt, y the bottom of the figure.',
                 'frames': {}}
     for f in cut:
-        f['img'] = scaled(f['img'], factors[f['sheet']])
-
-    # The rear foot's distance from the body's centre in idle_01 sets every two-footed
-    # stance's anchor, so standing frames line up with the idle stance.
-    idle = np.asarray(main_frames['idle_01']['img'])[..., 3]
-    idle_top, idle_bottom, idle_runs = feet(idle)
-    stance_offset = body_column(idle) - idle_runs[0].min()
-    standing_height = idle_bottom + 1 - idle_top
+        f['scale'] = factors[f['sheet']] * fix(f)
+        f['img'] = scaled(f['img'], f['scale'])
 
     for f in cut:
-        k = factors[f['sheet']]
+        k = f['scale']
         out = out_root / f['outDir'] / f'{f["name"]}.png'
         out.parent.mkdir(parents=True, exist_ok=True)
         f['img'].save(out, optimize=True)
@@ -407,7 +416,7 @@ def main():
             file=str(out.relative_to(out_root)), sheet=f['sheet'], sheetLabel=f['label'],
             rect=list(f['rect']), scale=round(k, 4), size=[f['img'].width, f['img'].height],
             groundY=round((f['ground'] - f['rect'][1]) * k),
-            anchor=anchor(np.asarray(f['img'])[..., 3], stance_offset, standing_height))
+            anchor=anchor(np.asarray(f['img'])))
     (out_root / 'frames.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(f'Wrote {len(cut)} frames to {out_root.relative_to(repo)}')
 

@@ -8,7 +8,7 @@ python3 tools/cut-sheets/cut_sheets.py tools/cut-sheets/mohawk-man.json --previe
 ```
 
 - **Input:** the sheets, in the folder the layout file names (`sheetsDir`). Raw art lives under `art-src/`, which git ignores (spec section 13: only processed assets are committed).
-- **Output:** `<outDir>/<frame>.png` plus `frames.json`, which records the source sheet, label, cut rectangle, scale and floor line of every frame, and its `anchor`: the pixel that goes on the fighter's position. Standing poses with both feet down are anchored by the back foot (so punches stay planted); other poses by the body's thickest column.
+- **Output:** `<outDir>/<frame>.png` plus `frames.json`, which records the source sheet, label, cut rectangle, scale and floor line of every frame, and its `anchor`: the pixel that goes on the fighter's position. x is the centre of the black belt (found as the largest thick dark area), which marks where the body is in every pose, so the drawn body stays over the game's collision boxes; y is the bottom of the figure.
 - **`--preview`:** writes one contact sheet per input sheet, every frame on a checkerboard with its name, for a quick visual check.
 
 What it does to each sheet:
@@ -17,11 +17,13 @@ What it does to each sheet:
 3. Splits sprites that touch each other, using the frame numbers to know how many are there.
 4. Joins loose pieces such as dizzy stars to the nearest sprite.
 5. Names the sprites left to right from the layout file and checks that the counts match.
-6. Scales each sheet so the fighter is the same size everywhere (`sameSizeAs` in the layout file: frames in the same pose as `idle_01` or `crouch_02`).
+6. Scales each sheet so the fighter is the same size everywhere (`sameSizeAs` in the layout file: frames in the same pose as `idle_01` or `crouch_02`), then applies any size fixes (below).
 
 ## Layout file
 
 Each sheet lists its rows top to bottom. Each row lists its labelled groups left to right as `[file name, frame count, label on the sheet]`. A count of `0` saves a single frame with no `_NN` number. A sheet with `"outDir"` writes into that subfolder, used here for an alternate version of a sheet.
+
+Matching heights can't tell a big figure in a deep, wide stance from a normal one standing taller, so some sheets come out too large. `"sizeFix"` on a sheet, and `"groupSizeFix"` for one animation (e.g. `"crouch": 0.92`), multiply the size after the height match. Set them by lining frames up with `idle_01` and comparing head sizes. For Mohawk Man: sheet 4 (jumping attacks, throw) ×0.82, sheet 6 (block, hit, knockdown, dizzy) ×0.87, sheets 7 and 8 (Mohawk Ram, Rising Chop) ×0.80, crouch ×0.92 (which also sizes the crouching attacks, matched to `crouch_02`).
 
 ## Mohawk Man
 
