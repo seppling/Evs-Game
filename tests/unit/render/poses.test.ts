@@ -1,62 +1,69 @@
 import { expect, test } from 'vitest';
 import { createFighter, moveTotalTicks } from '../../../src/engine/fighter';
-import type { Action, FighterState } from '../../../src/engine/types';
+import type { Action, FighterDef, FighterState } from '../../../src/engine/types';
 import { getFighter } from '../../../src/fighters/index';
 import { artTable } from '../../../src/render/art/index';
-import { EMPTY_ART_TABLE, poseFrame, resolveFrame } from '../../../src/render/poses';
-import manifest from '../../../public/assets/fighters/mohawk-man/frames.json';
+import { EMPTY_ART_TABLE, poseFrame, resolveFrame, type ArtTable } from '../../../src/render/poses';
+import legamentManifest from '../../../public/assets/fighters/legament/frames.json';
+import mohawkManifest from '../../../public/assets/fighters/mohawk-man/frames.json';
 import { setAttack } from '../helpers';
 
 const MM = getFighter('mohawk-man')!;
 const MM_ART = artTable('mohawk-man');
-const MM_FRAMES = new Set(Object.keys(manifest.frames));
-const has = (n: string) => MM_FRAMES.has(n);
+
+/** The fighters with sprite art, and the frames their art has. */
+const WITH_ART: { def: FighterDef; table: ArtTable; frames: Set<string> }[] = [
+  { def: MM, table: MM_ART, frames: new Set(Object.keys(mohawkManifest.frames)) },
+  { def: getFighter('legament')!, table: artTable('legament'), frames: new Set(Object.keys(legamentManifest.frames)) },
+];
 /** Drawn as itself or through a stand-in, never by the generic first-frame fallback (which would hide a typo). */
-const drawable = (n: string) => has(n) || has(MM_ART.standIns[n] ?? '');
+const drawable = (frames: Set<string>, table: ArtTable, n: string) => frames.has(n) || frames.has(table.standIns[n] ?? '');
 
 const ACTIONS: Action[] = ['intro', 'idle', 'walkForward', 'walkBack', 'crouch', 'guard', 'prejump', 'air', 'hitstun', 'blockstun',
   'knockdown', 'down', 'getup', 'airReset', 'win', 'lose', 'landing', 'throwing', 'thrown', 'dizzy'];
 
-function fighter(over: Partial<FighterState>): FighterState {
-  return { ...createFighter(MM, 100_000, 1), ...over };
+function fighter(over: Partial<FighterState>, def: FighterDef = MM): FighterState {
+  return { ...createFighter(def, 100_000, 1), ...over };
 }
 
-test('every action, at every tick, poses Mohawk Man with art he has', () => {
-  for (const action of ACTIONS) {
-    for (const crouching of [false, true]) {
-      for (const jumpDir of [-1, 0, 1] as const) {
-        for (let t = 0; t < 200; t++) {
-          const f = fighter({ action, actionTick: t, crouching, jumpDir, stunTicks: 10,
-            arc: action === 'air' || action === 'knockdown' ? { t: t % 40, duration: 40, height: 100, startY: 0, vx: 0 } : null });
-          const name = poseFrame(f, MM, MM_ART);
-          expect(drawable(name), `${action} t${t} crouching=${crouching} -> ${name}`).toBe(true);
+for (const { def, table, frames } of WITH_ART) {
+  test(`every action, at every tick, poses ${def.name} with art he has`, () => {
+    for (const action of ACTIONS) {
+      for (const crouching of [false, true]) {
+        for (const jumpDir of [-1, 0, 1] as const) {
+          for (let t = 0; t < 200; t++) {
+            const f = fighter({ action, actionTick: t, crouching, jumpDir, stunTicks: 10,
+              arc: action === 'air' || action === 'knockdown' ? { t: t % 40, duration: 40, height: 100, startY: 0, vx: 0 } : null }, def);
+            const name = poseFrame(f, def, table);
+            expect(drawable(frames, table, name), `${action} t${t} crouching=${crouching} -> ${name}`).toBe(true);
+          }
         }
       }
     }
-  }
-});
+  });
 
-test('every Mohawk Man move, at every tick, poses him with art he has', () => {
-  for (const [id, move] of Object.entries(MM.moves)) {
-    for (let t = 0; t < moveTotalTicks(move); t++) {
-      const f = fighter({});
-      setAttack(f, id, t);
-      const name = poseFrame(f, MM, MM_ART);
-      expect(drawable(name), `${id} t${t} -> ${name}`).toBe(true);
+  test(`every ${def.name} move, at every tick, poses him with art he has`, () => {
+    for (const [id, move] of Object.entries(def.moves)) {
+      for (let t = 0; t < moveTotalTicks(move); t++) {
+        const f = fighter({}, def);
+        setAttack(f, id, t);
+        const name = poseFrame(f, def, table);
+        expect(drawable(frames, table, name), `${id} t${t} -> ${name}`).toBe(true);
+      }
     }
-  }
-});
+  });
 
-test("Mohawk Man's art table names only frames that exist", () => {
-  const named = [...Object.values(MM_ART.moves).flat(2), ...Object.values(MM_ART.standIns)];
-  expect(named.filter((n) => !has(n))).toEqual([]);
-  // Each move animation lists one entry per frame of a move that uses it.
-  for (const [anim, frames] of Object.entries(MM_ART.moves)) {
-    const moves = Object.values(MM.moves).filter((m) => m.frames[0]!.sprite.replace(/_\d+$/, '') === anim);
-    expect(moves.length, anim).toBeGreaterThan(0);
-    for (const m of moves) expect(frames.length, anim).toBe(m.frames.length);
-  }
-});
+  test(`${def.name}'s art table names only frames that exist`, () => {
+    const named = [...Object.values(table.moves).flat(2), ...Object.values(table.standIns)];
+    expect(named.filter((n) => !frames.has(n))).toEqual([]);
+    // Each move animation lists one entry per frame of a move that uses it.
+    for (const [anim, list] of Object.entries(table.moves)) {
+      const moves = Object.values(def.moves).filter((m) => m.frames[0]!.sprite.replace(/_\d+$/, '') === anim);
+      expect(moves.length, anim).toBeGreaterThan(0);
+      for (const m of moves) expect(list.length, anim).toBe(m.frames.length);
+    }
+  });
+}
 
 test('move animations play evenly across each data frame', () => {
   const f = fighter({});

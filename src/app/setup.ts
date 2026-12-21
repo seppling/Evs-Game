@@ -21,7 +21,7 @@ export function parseSetup(search: string): Setup {
   const easy = q.get('easy');
   return {
     p1: fighter('p1', 'mohawk-man'),
-    p2: fighter('p2', 'spin-kicker'),
+    p2: fighter('p2', 'legament'),
     config: {
       roundsToWin: intInRange(q.get('rounds'), 1, 3) ?? DEFAULT_CONFIG.roundsToWin,
       roundSeconds: time === 'none' ? null : intInRange(time, 1, 99) ?? DEFAULT_CONFIG.roundSeconds,

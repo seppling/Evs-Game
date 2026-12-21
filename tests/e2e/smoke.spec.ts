@@ -63,3 +63,11 @@ test('walking up to the opponent and pressing H throws them', async ({ page }) =
   await page.keyboard.up('KeyD');
   await expect.poll(() => page.evaluate(() => (window as any).__evs.state().fighters[1].action), { timeout: 2000 }).toBe('thrown');
 });
+
+test('the default match is Mohawk Man against Legament, both drawn with their art', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => (window as any).__evs.art()), { timeout: 5000 }).toEqual([true, true]);
+  expect(errors).toEqual([]);
+});

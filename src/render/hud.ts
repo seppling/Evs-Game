@@ -126,6 +126,20 @@ export function drawHud(ctx: CanvasRenderingContext2D, s: MatchState, defs: Defs
       outlinedText(ctx, `${combo.damage} DMG`, cx, 262, 24);
       if (text.shout) outlinedText(ctx, text.shout, cx, 300, 34);
     }
+    // A fighter whose specials take turns shows which one comes next.
+    const cycle = defs[i].specialCycle;
+    if (cycle && cycle.length > 0) {
+      const next = cycle[f.cycleIndex % cycle.length]!;
+      ctx.textAlign = i === 0 ? 'left' : 'right';
+      ctx.font = 'bold 18px system-ui, sans-serif';
+      const label = `NEXT SPECIAL: ${next.label}`;
+      const tx = i === 0 ? x0 : x0 + BAR.w;
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#000';
+      ctx.strokeText(label, tx, 146);
+      ctx.fillStyle = next.color;
+      ctx.fillText(label, tx, 146);
+    }
     for (let r = 0; r < s.config.roundsToWin; r++) {
       const cx = i === 0 ? x0 + 10 + r * 26 : x0 + BAR.w - 10 - r * 26;
       ctx.beginPath();

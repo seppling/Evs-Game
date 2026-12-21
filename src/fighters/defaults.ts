@@ -94,14 +94,14 @@ function normalCancels(stance: Stance, button: Button, strength: Strength): Move
   return [];
 }
 
-function buildNormal(stance: Stance, button: Button, s: number): MoveDef {
+function buildNormal(stance: Stance, button: Button, s: number, hitboxOverride?: Box): MoveDef {
   const strength = BUTTON_STRENGTH[button];
   const sd = STRENGTH[strength];
   const spec = NORMALS[stance][button];
   const isAir = stance === 'air';
   const [startup, active, recovery] = isAir ? sd.jump : sd.ground;
   const [hitstun, blockstun] = isAir ? sd.jumpStun : sd.groundStun;
-  const hitbox = scaleBox(spec.hitbox, s);
+  const hitbox = scaleBox(hitboxOverride ?? spec.hitbox, s);
   const body = stanceBoxes(stance, s);
   const limb: Box = { x: hitbox.x, y: hitbox.y, w: hitbox.w - 15, h: hitbox.h };
   const recoverySprite = !isAir && strength === 'heavy' ? '_03' : '_01';
@@ -181,11 +181,22 @@ function buildSpecialMove(spec: SpecialSpec, strength: Strength, s: number): Mov
   return move;
 }
 
-export function buildFighter(base: FighterBase, specialSlots: string[] = [], specials: SpecialSpec[] = []): FighterDef {
+export interface FighterOptions {
+  /**
+   * Hitboxes for this fighter's normals where the shared template doesn't fit their art
+   * (e.g. shorter arms), keyed by move id such as 'stand-mp', authored for a medium fighter.
+   */
+  normalHitboxes?: Partial<Record<MoveId, Box>>;
+}
+
+export function buildFighter(base: FighterBase, specialSlots: string[] = [], specials: SpecialSpec[] = [], options: FighterOptions = {}): FighterDef {
   const s = SIZE_SCALE[base.size];
   const moves: Record<MoveId, MoveDef> = {};
   for (const stance of ['stand', 'crouch', 'air'] as const) {
-    for (const button of BUTTONS) moves[normalMoveId(stance, button)] = buildNormal(stance, button, s);
+    for (const button of BUTTONS) {
+      const id = normalMoveId(stance, button);
+      moves[id] = buildNormal(stance, button, s, options.normalHitboxes?.[id]);
+    }
   }
   moves['throw-forward'] = buildThrow(false, s);
   moves['throw-back'] = buildThrow(true, s);

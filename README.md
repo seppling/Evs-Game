@@ -1,6 +1,6 @@
 # Evs-Game
 
-An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Eight fighters are designed by our head character designer; the first two are playable now as placeholder figures while the art is being made.
+An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Fighters are designed by our head character designer. Three are playable now: Mohawk Man and Legament with their finished art, and Spin Kicker as a placeholder figure while her art is being made. A match starts as Mohawk Man against Legament.
 
 ## How to play
 
@@ -34,6 +34,12 @@ Inputs are written for a fighter facing right (↓↘→ = quarter-circle forwar
 | | Mohawk Ram (headfirst charge) | ↓↙← + P | Special + → |
 | | Rising Chop (anti-air, invincible start) | →↓↘ + P | Special + ↓ |
 | | **Super:** Thousand Chops | ↓↘→↓↘→ + P | Special + Heavy |
+| Legament | Elemental special: the elements take turns, **Fire → Water → Electricity → Nature**, then Fire again. The HUD shows which is next. | ↓↘→ + P | Special (any direction) |
+| | Fire Rising Chop (anti-air, invincible start, knocks down) | | |
+| | Water Wave (rolls out to mid range, washes them back) | | |
+| | Bolt Strike (slow to charge, lightning across most of the screen) | | |
+| | Vine Grasp (vines along the ground hold them in place) | | |
+| | **Super:** Elemental Storm (all four at once) | ↓↘→↓↘→ + P | Special + Heavy |
 | Spin Kicker | Tornado Kick (several hits) | ↓↘→ + K | Special |
 | | Cartwheel (passes through fireballs) | ↓↙← + K | Special + → |
 | | Handspring Heel (overhead: block standing) | →↓↘ + K | Special + ↓ |
@@ -60,7 +66,7 @@ npm run e2e         # browser smoke test (Playwright)
 ```
 
 **Quick-setup URL parameters** (handy for testing): `?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3`
-- `p1`, `p2`: `mohawk-man` or `spin-kicker`
+- `p1`, `p2`: `mohawk-man`, `legament` or `spin-kicker` (default: Mohawk Man against Legament)
 - `time`: round timer in seconds, 1–99, or `none`
 - `rounds`: round wins needed, 1–3
 - `easy`: `1`, `2` or `12` turns on Easy mode for those players
@@ -77,4 +83,4 @@ Every push to `main` runs the tests and deploys to GitHub Pages. The repository'
 - [Art guide (for the humans)](docs/art-brief.md)
 - [Image-model brief (upload this to the image model)](docs/image-model-brief.md)
 - [Milestone 1 plan](docs/superpowers/plans/2026-11-06-m1-playable-skeleton.md)
-- [Sprite sheet cutter, and which Mohawk Man frames exist](tools/cut-sheets/README.md)
+- [Sprite sheet cutters, and which Mohawk Man and Legament frames exist](tools/cut-sheets/README.md)

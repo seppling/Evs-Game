@@ -1,5 +1,5 @@
 import { clearPresses, emptyInputState, readCommand } from '../input/commands';
-import { effectiveHit } from './moves';
+import { effectiveHit, strengthMoveId } from './moves';
 import { KNOCKDOWN, METER_GAIN, METER_MAX, PREJUMP_TICKS, PROXIMITY_GUARD_RANGE, SUB, THROW_PROTECT_TICKS } from './constants';
 import { arcY } from './geometry';
 import { resolveIntent, type Intent } from './intent';
@@ -7,7 +7,7 @@ import { hasProjectile, spawnProjectile } from './projectiles';
 import { drainStun, mashDizzy, maybeEnterDizzy } from './stun';
 import { inThrowRange, throwable } from './throws';
 import type { World } from './tick';
-import type { Action, Box, Facing, FighterDef, FighterState, GameEvent, HitProps, MoveDef, MoveFrame, MoveId, MoveKind, PlayerIndex } from './types';
+import type { Action, Box, Facing, FighterDef, FighterState, GameEvent, HitProps, MoveDef, MoveFrame, MoveId, MoveKind, PlayerIndex, Strength } from './types';
 
 export function createFighter(def: FighterDef, x: number, facing: Facing): FighterState {
   return {
@@ -17,6 +17,7 @@ export function createFighter(def: FighterDef, x: number, facing: Facing): Fight
     health: def.health, ko: false, roundsWon: 0, input: emptyInputState(),
     hitGroups: 0, cancelTicks: 0, easyMove: false, meter: 0, stun: 0, stunIdle: 0,
     dizzyPending: false, dizzyUsed: false, comboHits: 0, comboDamage: 0, throwProtect: 0, throwBack: false,
+    cycleIndex: 0,
   };
 }
 
@@ -114,8 +115,19 @@ function attackIsThreatening(opp: FighterState, oppDef: FighterDef): boolean {
   return opp.actionTick < lastHitboxEnd;
 }
 
+/** A special in the fighter's cycle becomes the cycle's current special (same strength), and the cycle moves on. */
+function cycledMove(f: FighterState, def: FighterDef, moveId: MoveId): MoveId {
+  const cycle = def.specialCycle;
+  const m = cycle ? /^(.*)-(light|medium|heavy)$/.exec(moveId) : null;
+  if (!cycle || !m || !cycle.some((c) => c.moveId === m[1])) return moveId;
+  const next = cycle[f.cycleIndex % cycle.length]!;
+  f.cycleIndex = (f.cycleIndex + 1) % cycle.length;
+  return strengthMoveId(next.moveId, m[2] as Strength);
+}
+
 /** Starts a move. A super spends the full meter and announces itself. */
-export function startMove(f: FighterState, def: FighterDef, moveId: MoveId, easy: boolean, me: PlayerIndex, events: GameEvent[]): void {
+export function startMove(f: FighterState, def: FighterDef, requested: MoveId, easy: boolean, me: PlayerIndex, events: GameEvent[]): void {
+  const moveId = cycledMove(f, def, requested);
   setAction(f, 'attack');
   f.action = 'attack';
   f.moveId = moveId;

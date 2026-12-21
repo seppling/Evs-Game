@@ -74,11 +74,13 @@ export class Renderer {
     for (const f of s.fighters) this.drawShadow(ctx, f, camX);
     // Draw the fighter who is attacking on top.
     const order = s.fighters[1].action === 'attack' ? [0, 1] : [1, 0];
-    const drewArt = [false, false];
-    for (const i of order) drewArt[i] = this.drawFighter(ctx, s.fighters[i]!, defs[i]!, camX, this.art[i]!);
+    const drawn: (string | null)[] = [null, null];
+    for (const i of order) drawn[i] = this.drawFighter(ctx, s.fighters[i]!, defs[i]!, camX, this.art[i]!);
     for (const p of s.projectiles) this.drawProjectile(ctx, p, defs, camX);
-    // Sprite art draws its own dizzy stars.
-    s.fighters.forEach((f, i) => { if (f.action === 'dizzy' && !drewArt[i]) this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick); });
+    // Dizzy art has its stars drawn in; anything else (placeholder or a stand-in pose) gets them from here.
+    s.fighters.forEach((f, i) => {
+      if (f.action === 'dizzy' && !drawn[i]?.startsWith('dizzy')) this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick);
+    });
     this.effects.draw(ctx, camX);
     drawHud(ctx, s, defs, [this.trails[0].value, this.trails[1].value], [this.combos[0].shown, this.combos[1].shown]);
     if (s.freeze) {
@@ -176,10 +178,11 @@ export class Renderer {
     ctx.fill();
   }
 
-  /** Draws the fighter's sprite, or the placeholder figure when there is none. Returns whether a sprite was drawn. */
-  private drawFighter(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number, art: FighterArt | null): boolean {
-    const sprite = art?.spriteFor(f, def);
-    if (art && sprite) {
+  /** Draws the fighter's sprite, or the placeholder figure when there is none. Returns the art frame drawn, if any. */
+  private drawFighter(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number, art: FighterArt | null): string | null {
+    const pose = art?.spriteFor(f, def);
+    if (art && pose) {
+      const { sprite } = pose;
       const k = art.unitsPerPixel;
       ctx.save();
       ctx.imageSmoothingEnabled = true;
@@ -188,10 +191,10 @@ export class Renderer {
       ctx.scale(f.facing * k, k);
       ctx.drawImage(sprite.image, -sprite.anchorX, -sprite.anchorY);
       ctx.restore();
-      return true;
+      return pose.frame;
     }
     this.drawPlaceholder(ctx, f, def, camX);
-    return false;
+    return null;
   }
 
   private drawPlaceholder(ctx: CanvasRenderingContext2D, f: FighterState, def: FighterDef, camX: number): void {

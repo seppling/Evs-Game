@@ -50,6 +50,9 @@ export interface MoveDef {
 
 export type FighterSize = 'small' | 'medium' | 'tall' | 'big';
 
+/** One step of a special cycle: the special's base id, and how the HUD names and colours it. */
+export interface SpecialCycleStep { moveId: string; label: string; color: string }
+
 export interface FighterDef {
   id: string; name: string; size: FighterSize; health: number; stunLimit: number;
   /** Subunits per tick. */
@@ -61,6 +64,11 @@ export interface FighterDef {
   moves: Record<MoveId, MoveDef>;
   /** Base ids of the special moves for Easy-mode slots 1..4. */
   specialSlots: string[];
+  /**
+   * Specials that take turns: whichever of them is input, the fighter does the next one in this
+   * order (same strength), then moves on. Starts from the first each round.
+   */
+  specialCycle?: SpecialCycleStep[];
 }
 
 export type Defs = readonly [FighterDef, FighterDef];
@@ -79,6 +87,8 @@ export interface FighterState {
   health: number; ko: boolean; roundsWon: number; input: InputState;
   hitGroups: number; cancelTicks: number; easyMove: boolean; meter: number; stun: number; stunIdle: number;
   dizzyPending: boolean; dizzyUsed: boolean; comboHits: number; comboDamage: number; throwProtect: number; throwBack: boolean;
+  /** Position in the fighter's special cycle (see FighterDef.specialCycle). */
+  cycleIndex: number;
 }
 
 export interface ProjectileState {

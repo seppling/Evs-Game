@@ -32,6 +32,9 @@ export function validateFighter(def: FighterDef): string[] {
   for (const slot of def.specialSlots) {
     for (const st of ['light', 'medium', 'heavy']) if (!def.moves[`${slot}-${st}`]) err(`special slot ${slot} is missing move ${slot}-${st}`);
   }
+  for (const step of def.specialCycle ?? []) {
+    for (const st of ['light', 'medium', 'heavy']) if (!def.moves[`${step.moveId}-${st}`]) err(`special cycle step ${step.moveId} is missing move ${step.moveId}-${st}`);
+  }
   const sup = def.moves['super'];
   if (!sup || sup.kind !== 'super' || sup.input.motion !== 'qcf2') err('missing a super move (kind super, motion qcf2)');
   for (const [id, move] of Object.entries(def.moves)) {

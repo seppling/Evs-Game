@@ -8,6 +8,8 @@ interface ManifestFrame { file: string; size: [number, number]; anchor: [number,
 interface Manifest { frames: Record<string, ManifestFrame> }
 
 export interface Sprite { image: CanvasImageSource; anchorX: number; anchorY: number }
+/** The sprite to draw now and the art frame it is (a stand-in when the pose isn't drawn yet). */
+export interface Pose { sprite: Sprite; frame: string }
 
 /** The frame every fighter's art is measured against: standing, at full height. */
 const SIZE_FRAME = 'idle_01';
@@ -32,9 +34,10 @@ export class FighterArt {
   }
 
   /** The sprite for this moment, or null to draw the placeholder. */
-  spriteFor(f: FighterState, def: FighterDef): Sprite | null {
-    const name = resolveFrame(poseFrame(f, def, this.table), (n) => this.sprites.has(n), this.table);
-    return name ? this.sprites.get(name) ?? null : null;
+  spriteFor(f: FighterState, def: FighterDef): Pose | null {
+    const frame = resolveFrame(poseFrame(f, def, this.table), (n) => this.sprites.has(n), this.table);
+    const sprite = frame ? this.sprites.get(frame) : undefined;
+    return frame && sprite ? { sprite, frame } : null;
   }
 
   /**
