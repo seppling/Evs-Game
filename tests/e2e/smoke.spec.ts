@@ -38,3 +38,14 @@ test('Mohawk Man loads his sprite art; a fighter without art keeps the placehold
   await expect.poll(() => page.evaluate(() => (window as any).__evs.art()), { timeout: 5000 }).toEqual([true, false]);
   expect(errors).toEqual([]);
 });
+
+test('P2 attacks with the six-key block (no number pad needed)', async ({ page }) => {
+  await page.goto('/?time=none');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => (window as any).__evs.state()?.phase), { timeout: 5000 }).toBe('fight');
+  for (const [key, move] of [['Insert', 'stand-lp'], ['PageUp', 'stand-hp'], ['End', 'stand-mk'], ['PageDown', 'stand-hk']]) {
+    await expect.poll(() => page.evaluate(() => (window as any).__evs.state().fighters[1].action), { timeout: 3000 }).toBe('idle');
+    await page.keyboard.press(key);
+    await expect.poll(() => page.evaluate(() => (window as any).__evs.state().fighters[1].moveId), { timeout: 1000 }).toBe(move);
+  }
+});

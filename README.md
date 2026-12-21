@@ -16,9 +16,9 @@ An original 2D fighting game for friends and family, in the spirit of early-90s 
 | | Gamepad (standard layout) | Keyboard P1 | Keyboard P2 |
 |---|---|---|---|
 | Move / jump / crouch | D-pad or left stick | W A S D | Arrow keys |
-| Light / Medium / Heavy Punch | X / Y / RB | U / I / O | Numpad 4 / 5 / 6 |
-| Light / Medium / Heavy Kick | A / B / RT | J / K / L | Numpad 1 / 2 / 3 |
-| Throw (same as Light Punch + Light Kick) | LT | H | Numpad 0 |
+| Light / Medium / Heavy Punch | X / Y / RB | U / I / O | Insert / Home / Page Up |
+| Light / Medium / Heavy Kick | A / B / RT | J / K / L | Delete / End / Page Down |
+| Throw (same as Light Punch + Light Kick) | LT | H | Numpad 0 (or Insert + Delete) |
 | Easy Special | LB | Y | Numpad 7 |
 | Start | Start | Enter | Numpad Enter |
 

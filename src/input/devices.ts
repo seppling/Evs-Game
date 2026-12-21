@@ -13,9 +13,10 @@ export const P1_KEYS: KeyLayout = {
   up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', start: 'Enter',
   buttons: { LP: 'KeyU', MP: 'KeyI', HP: 'KeyO', LK: 'KeyJ', MK: 'KeyK', HK: 'KeyL', SPECIAL: 'KeyY', THROW: 'KeyH' },
 };
+/** Attacks on the six-key block above the arrows (punches on top, kicks below), so no number pad is needed. */
 export const P2_KEYS: KeyLayout = {
   up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', start: 'NumpadEnter',
-  buttons: { LP: 'Numpad4', MP: 'Numpad5', HP: 'Numpad6', LK: 'Numpad1', MK: 'Numpad2', HK: 'Numpad3', SPECIAL: 'Numpad7', THROW: 'Numpad0' },
+  buttons: { LP: 'Insert', MP: 'Home', HP: 'PageUp', LK: 'Delete', MK: 'End', HK: 'PageDown', SPECIAL: 'Numpad7', THROW: 'Numpad0' },
 };
 
 /** Standard Gamepad mapping indices. */

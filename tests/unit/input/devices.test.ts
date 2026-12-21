@@ -86,6 +86,10 @@ test('REVIEW: poll reports players who joined this poll, so a joining Start is n
   expect(again.joined).toEqual([]); expect(again.startPressed).toBe(true);
 });
 test('LB is Special and LT is Throw on a pad', () => expect(readGamepad(pad(0, [4, 6])).buttons).toBe(btn('SPECIAL', 'THROW')));
+test('keyboard P2 attacks are on Insert/Home/PageUp (punches) and Delete/End/PageDown (kicks)', () => {
+  expect(readKeyboard(new Set(['Insert', 'Home', 'PageUp']), P2_KEYS).buttons).toBe(btn('LP', 'MP', 'HP'));
+  expect(readKeyboard(new Set(['Delete', 'End', 'PageDown']), P2_KEYS).buttons).toBe(btn('LK', 'MK', 'HK'));
+});
 test('keyboard Y/H and Numpad7/Numpad0 are Special/Throw', () => {
   expect(readKeyboard(new Set(['KeyY', 'KeyH']), P1_KEYS).buttons).toBe(btn('SPECIAL', 'THROW'));
   expect(readKeyboard(new Set(['Numpad7', 'Numpad0']), P2_KEYS).buttons).toBe(btn('SPECIAL', 'THROW'));

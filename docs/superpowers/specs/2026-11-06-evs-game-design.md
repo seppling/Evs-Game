@@ -90,8 +90,8 @@ Title ──► Main Menu ──┬─► Versus ───────┐
 | | Player 1 | Player 2 |
 |---|---|---|
 | Move | W A S D | Arrow keys |
-| Punches | U I O | Numpad 4 5 6 |
-| Kicks | J K L | Numpad 1 2 3 |
+| Punches | U I O | Insert Home PageUp |
+| Kicks | J K L | Delete End PageDown |
 | Easy Special | Y | Numpad 7 |
 | Throw | H | Numpad 0 |
 | Start | Enter | Numpad Enter |
