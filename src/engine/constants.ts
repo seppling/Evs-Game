@@ -12,7 +12,7 @@ export const BASE_HEIGHT = 300;
 export const SIZE_SCALE = { small: 0.8, medium: 1, tall: 1.05, big: 1.15 } as const;
 export const PREJUMP_TICKS = 3;
 export const BUTTON_BUFFER_TICKS = 4;
-export const PROXIMITY_GUARD_RANGE = 250;
+export const PROXIMITY_GUARD_RANGE = 300;
 export const PUSHBACK_TICKS = 8;
 /** fallSpeed in subunits per tick. */
 export const KNOCKDOWN = { fallTicks: 24, fallHeight: 50, fallSpeed: 250, lieTicks: 40, getupTicks: 20 } as const;
@@ -30,7 +30,7 @@ export const CHIP_PERCENT = 25;
 export const EASY_DAMAGE_PERCENT = 85;
 export const METER_GAIN = { specialHit: 100, specialBlock: 50, specialWhiff: 30, damageTakenPercent: 50 } as const;
 export const THROW = {
-  range: 70, startup: 3, whiffRecovery: 20, escapeWindow: 7, hitTick: 20, duration: 30, damage: 120, breakPush: 40, behind: 80,
+  range: 115, startup: 3, whiffRecovery: 20, escapeWindow: 7, hitTick: 20, duration: 30, damage: 120, breakPush: 40, behind: 80,
 } as const;
 export const THROW_PROTECT_TICKS = 6;
-export const STUN = { drainDelay: 60, drainPerTick: 4, dizzyTicks: 120, mashTicks: 3 } as const;
+export const STUN = { drainDelay: 40, drainPerTick: 6, dizzyTicks: 120, mashTicks: 3 } as const;

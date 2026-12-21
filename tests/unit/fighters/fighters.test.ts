@@ -14,7 +14,7 @@ test('stand-hk frame data and sprites', () => {
   const m = getFighter('spin-kicker')!.moves['stand-hk']!;
   expect(m.frames.map((f) => f.ticks)).toEqual([9, 4, 20]);
   expect(m.frames.map((f) => f.sprite)).toEqual(['stand-heavy-kick_01', 'stand-heavy-kick_02', 'stand-heavy-kick_03']);
-  expect(m.hit).toMatchObject({ damage: 100, hitstun: 25, blockstun: 20, hitstop: 12, pushback: 50, level: 'mid', strength: 'heavy' });
+  expect(m.hit).toMatchObject({ damage: 100, hitstun: 25, blockstun: 18, hitstop: 12, pushback: 70, level: 'mid', strength: 'heavy' });
 });
 test('the sweep is low and knocks down', () =>
   expect(getFighter('spin-kicker')!.moves['crouch-hk']!.hit).toMatchObject({ level: 'low', knockdown: true }));
@@ -73,4 +73,4 @@ test('validateFighter rejects a projectile move without a projectile def', () =>
   expect(validateFighter(d).some((e) => e.includes('karate-wave-light'))).toBe(true);
 });
 test('special boxes are scaled for tall fighters', () =>
-  expect(getFighter('mohawk-man')!.moves['mohawk-ram-light']!.frames[1]!.hitbox).toEqual({ x: 21, y: 158, w: 79, h: 74 }));
+  expect(getFighter('mohawk-man')!.moves['mohawk-ram-light']!.frames[1]!.hitbox).toEqual({ x: 32, y: 116, w: 137, h: 105 }));

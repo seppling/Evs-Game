@@ -2,7 +2,7 @@ import type { Box } from '../engine/types';
 import { buildFighter, type SpecialFrameSpec, type SpecialSpec } from './defaults';
 import { pick } from './pick';
 
-const CHOP_BOX: Box = { x: 20, y: 120, w: 100, h: 120 };
+const CHOP_BOX: Box = { x: 30, y: 120, w: 125, h: 120 };
 
 const specials: SpecialSpec[] = [
   {
@@ -15,7 +15,7 @@ const specials: SpecialSpec[] = [
       ],
       hit: { damage: 90, stun: 80, hitstun: 20, blockstun: 16, hitstop: 10, pushback: 40, level: 'mid', knockdown: false },
       projectile: {
-        speed: pick(st, 450, 600, 750), spawn: { x: 70, y: 160 }, hitbox: { x: -30, y: -30, w: 60, h: 60 },
+        speed: pick(st, 450, 600, 750), spawn: { x: 120, y: 160 }, hitbox: { x: -30, y: -30, w: 60, h: 60 },
         lifetime: 150, hits: 1, super: false, visual: 'karate-wave',
       },
     }),
@@ -25,7 +25,7 @@ const specials: SpecialSpec[] = [
     build: (st) => ({
       frames: [
         { sprite: 'mohawk-ram_01', ticks: pick(st, 10, 12, 14), body: 'crouch' },
-        { sprite: 'mohawk-ram_02', ticks: 14, body: 'stand', hitbox: { x: 20, y: 150, w: 75, h: 70 }, velocity: { x: pick(st, 900, 1100, 1300), y: 0 } },
+        { sprite: 'mohawk-ram_02', ticks: 14, body: 'stand', hitbox: { x: 30, y: 110, w: 130, h: 100 }, velocity: { x: pick(st, 900, 1100, 1300), y: 0 } },
         { sprite: 'mohawk-ram_03', ticks: 18, body: 'stand' },
       ],
       hit: { damage: pick(st, 100, 110, 120), stun: 100, hitstun: 22, blockstun: 16, hitstop: 12, pushback: 50, level: 'mid', knockdown: st === 'heavy' },
@@ -34,7 +34,7 @@ const specials: SpecialSpec[] = [
   {
     id: 'rising-chop', name: 'Rising Chop', kind: 'special', motion: 'dp', group: 'P',
     build: (st) => {
-      const hitbox: Box = { x: 15, y: 150, w: 70, h: 160 };
+      const hitbox: Box = { x: 15, y: 120, w: 95, h: 190 };
       return {
         frames: [
           { sprite: 'rising-chop_01', ticks: pick(st, 3, 4, 5), body: 'crouch', flags: ['strikeInvuln'] },

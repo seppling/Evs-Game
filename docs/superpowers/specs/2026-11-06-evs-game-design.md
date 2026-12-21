@@ -140,14 +140,14 @@ All timings are in **ticks**. The game runs at a fixed **60 ticks per second**. 
 
 | | Startup | Active | Recovery | Damage | Stun | Hitstop |
 |---|---|---|---|---|---|---|
-| Light | 4 | 2 | 6 | 30 | 30 | 8 |
-| Medium | 6 | 3 | 12 | 60 | 60 | 10 |
-| Heavy | 9 | 4 | 20 | 100 | 100 | 12 |
+| Light | 4 | 2 | 6 | 30 | 20 | 8 |
+| Medium | 6 | 3 | 12 | 60 | 45 | 10 |
+| Heavy | 9 | 4 | 20 | 100 | 75 | 12 |
 | Special | 10–14 | varies | varies | 80–140 | 80–120 | 12 |
 | Super | 1, then a 30-tick screen freeze | varies | varies | about 300 total | 0 | 14 |
 
 - **Hitstop:** on contact, both fighters freeze for the hitstop ticks. This is what makes hits feel heavy.
-- **Hitstun and blockstun:** set per move. Lights leave the attacker slightly ahead; heavies are a little unsafe on block.
+- **Hitstun and blockstun:** set per move. Ground normals leave the attacker slightly ahead on hit (+2, heavies +1) and behind on block (light −2, medium −3, heavy −6), so blocking an attack gives the defender the next turn. (Changed after the first playtest, where the first fighter to land a hit tended to win: lights were +4 on hit and +1 on block.)
 - **Hit levels:**
   - **Mid:** block standing or crouching.
   - **Low:** must be blocked crouching. Includes crouching kicks, sweeps and some specials.
@@ -156,6 +156,7 @@ All timings are in **ticks**. The game runs at a fixed **60 ticks per second**. 
 
 ### 5.4 Blocking
 - **Hold away** from the opponent to block, standing or crouching.
+- **Blockstun keeps your guard up:** once blocking, you stay blocking until blockstun ends, even if you let go of away (you can still switch between standing and crouching). Pressing a button to hit back never drops your guard early.
 - **Proximity guard:** holding away while an opponent's attack or projectile is near puts you in a block stance instead of walking away.
 - **Chip damage:** specials and supers deal 25% of their damage on block. Normal attacks deal none. Chip damage **can KO**.
 
@@ -173,7 +174,7 @@ All timings are in **ticks**. The game runs at a fixed **60 ticks per second**. 
   - There are no juggles, except where a super specifically allows it.
 
 ### 5.6 Throws
-- **Input:** Light Punch + Light Kick together (or the throw shortcut) when close (within 70 units).
+- **Input:** Light Punch + Light Kick together, within 3 ticks of each other (or the throw shortcut), when close (within 115 units, centre to centre: walking into the opponent is always close enough).
   - Forward or no direction is a **forward throw**. Back is a **back throw**, which throws to the other side.
 - **Properties:** 3-tick startup, unblockable, 120 damage, ends in a knockdown.
 - **Can't throw** an opponent who is:
@@ -188,7 +189,7 @@ All timings are in **ticks**. The game runs at a fixed **60 ticks per second**. 
 
 ### 5.8 Dizzy (stun)
 - Every hit adds **stun points** (column in 5.3). Each fighter has a stun limit (default 500), shown as a small bar under the health bar.
-- Stun drains when you aren't being hit: 60 ticks after the last hit, it drains 4 points per tick.
+- Stun drains when you aren't being hit: 40 ticks after the last hit, it drains 6 points per tick.
 - When stun reaches the limit, the fighter is **dizzy** for 120 ticks, with stars drawn by the game. Mashing buttons and wiggling the stick shortens it by 3 ticks per input.
 - Stun resets to 0 after a dizzy. A fighter can't be dizzied twice in the same combo.
 

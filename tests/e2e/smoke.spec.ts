@@ -43,9 +43,23 @@ test('P2 attacks with the six-key block (no number pad needed)', async ({ page }
   await page.goto('/?time=none');
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => (window as any).__evs.state()?.phase), { timeout: 5000 }).toBe('fight');
-  for (const [key, move] of [['Insert', 'stand-lp'], ['PageUp', 'stand-hp'], ['End', 'stand-mk'], ['PageDown', 'stand-hk']]) {
+  for (const [key, move] of [['Insert', 'stand-lp'], ['PageUp', 'stand-hp'], ['End', 'stand-mk'], ['PageDown', 'stand-hk']] as const) {
     await expect.poll(() => page.evaluate(() => (window as any).__evs.state().fighters[1].action), { timeout: 3000 }).toBe('idle');
     await page.keyboard.press(key);
     await expect.poll(() => page.evaluate(() => (window as any).__evs.state().fighters[1].moveId), { timeout: 1000 }).toBe(move);
   }
+});
+
+test('walking up to the opponent and pressing H throws them', async ({ page }) => {
+  await page.goto('/?time=none');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => (window as any).__evs.state()?.phase), { timeout: 5000 }).toBe('fight');
+  await page.keyboard.down('KeyD');
+  await expect.poll(async () => page.evaluate(() => {
+    const [a, b] = (window as any).__evs.state().fighters;
+    return Math.abs(b.x - a.x) / 100;
+  }), { timeout: 5000 }).toBeLessThan(100);
+  await page.keyboard.press('KeyH');
+  await page.keyboard.up('KeyD');
+  await expect.poll(() => page.evaluate(() => (window as any).__evs.state().fighters[1].action), { timeout: 2000 }).toBe('thrown');
 });

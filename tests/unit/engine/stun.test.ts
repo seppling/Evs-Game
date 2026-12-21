@@ -2,12 +2,12 @@ import { expect, test } from 'vitest';
 import { addStun } from '../../../src/engine/stun';
 import { fightPair, raw, tickN } from '../helpers';
 
-test('stun builds on hit and drains 4 per tick after 60 quiet ticks', () => {
+test('stun builds on hit and drains 6 per tick after 40 quiet ticks', () => {
   const c = fightPair('mohawk-man', 'spin-kicker', 900, 980); tickN(c, 1, raw(5, 'HP')); tickN(c, 9);
-  expect(c.fs[1].stun).toBe(100);
-  tickN(c, 60); expect(c.fs[1].stun).toBe(100);
-  tickN(c, 1); expect(c.fs[1].stun).toBe(96);
-  tickN(c, 10); expect(c.fs[1].stun).toBe(56);
+  expect(c.fs[1].stun).toBe(75);
+  tickN(c, 40); expect(c.fs[1].stun).toBe(75);
+  tickN(c, 1); expect(c.fs[1].stun).toBe(69);
+  tickN(c, 10); expect(c.fs[1].stun).toBe(9);
 });
 test('filling the stun bar makes the fighter dizzy when hitstun ends', () => {
   const c = fightPair('mohawk-man', 'spin-kicker', 900, 980); c.fs[1].stun = 450; tickN(c, 1, raw(5, 'HP')); tickN(c, 9);

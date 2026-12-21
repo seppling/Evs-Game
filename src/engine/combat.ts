@@ -35,12 +35,17 @@ function attackerMeter(kind: MoveKind, hit: HitProps, blocked: boolean): number 
 
 const takenMeter = (damage: number) => Math.trunc((damage * METER_GAIN.damageTakenPercent) / 100);
 
-/** The stance the defender blocks in, or null if they can't block this attack right now. */
+/**
+ * The stance the defender blocks in, or null if they can't block this attack right now.
+ * A defender already in blockstun keeps blocking without holding back (they can still switch
+ * between standing and crouching), so pressing a button to hit back never drops their guard early.
+ */
 function blockStance(d: FighterState, level: HitLevel): 'stand' | 'crouch' | null {
   if (!BLOCKABLE.has(d.action) || d.arc !== null || d.y !== 0) return null;
   const cmd = readCommand(d.input, d.facing);
-  if (!cmd.back) return null;
-  const stance = cmd.down ? 'crouch' : 'stand';
+  const inBlockstun = d.action === 'blockstun';
+  if (!cmd.back && !inBlockstun) return null;
+  const stance = cmd.down || (inBlockstun && !cmd.back && d.crouching) ? 'crouch' : 'stand';
   if (level === 'low' && stance !== 'crouch') return null;
   if (level === 'overhead' && stance !== 'stand') return null;
   return stance;

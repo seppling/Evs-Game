@@ -25,11 +25,13 @@ export interface SpecialSpec {
 }
 
 // ---- Template boxes for a medium (300-unit) fighter. By convention, stance lists are [body, head].
-const PUSHBOX: Box = { x: -30, y: 0, w: 60, h: 260 };
-const AIR_PUSHBOX: Box = { x: -20, y: 150, w: 40, h: 110 };
-const STANDING: Box[] = [{ x: -35, y: 0, w: 70, h: 240 }, { x: -25, y: 240, w: 50, h: 60 }];
-const CROUCHING: Box[] = [{ x: -40, y: 0, w: 80, h: 150 }, { x: -25, y: 150, w: 50, h: 45 }];
-const AIR: Box[] = [{ x: -35, y: 30, w: 70, h: 170 }, { x: -25, y: 200, w: 50, h: 50 }];
+// Sized to the drawn art (Mohawk Man's frames, measured from the belt): the body box covers the
+// torso and hips, and the push box keeps two fighters' bodies just touching.
+const PUSHBOX: Box = { x: -40, y: 0, w: 80, h: 260 };
+const AIR_PUSHBOX: Box = { x: -30, y: 150, w: 60, h: 110 };
+const STANDING: Box[] = [{ x: -45, y: 0, w: 90, h: 240 }, { x: -25, y: 240, w: 50, h: 60 }];
+const CROUCHING: Box[] = [{ x: -50, y: 0, w: 100, h: 150 }, { x: -25, y: 150, w: 50, h: 45 }];
+const AIR: Box[] = [{ x: -45, y: 30, w: 90, h: 170 }, { x: -25, y: 200, w: 50, h: 50 }];
 
 // ---- Frame data by strength.
 interface StrengthData {
@@ -37,39 +39,43 @@ interface StrengthData {
   damage: number; stun: number; groundStun: [number, number]; jumpStun: [number, number];
   hitstop: number; pushback: [number, number]; meterGain: number;
 }
+// Ground normals leave the attacker +2 on hit (heavies +1) and minus on block (light -2, medium -3,
+// heavy -6), so blocking an attack gives the defender the next turn. Pushback is sized for the reach
+// of the drawn art, so strings end after about as many hits as before.
 const STRENGTH: Record<Strength, StrengthData> = {
-  light: { ground: [4, 2, 6], jump: [4, 8, 6], damage: 30, stun: 30, groundStun: [12, 9], jumpStun: [14, 10], hitstop: 8, pushback: [25, 20], meterGain: 40 },
-  medium: { ground: [6, 3, 12], jump: [6, 6, 10], damage: 60, stun: 60, groundStun: [18, 14], jumpStun: [18, 14], hitstop: 10, pushback: [35, 30], meterGain: 60 },
-  heavy: { ground: [9, 4, 20], jump: [8, 6, 14], damage: 100, stun: 100, groundStun: [25, 20], jumpStun: [22, 18], hitstop: 12, pushback: [50, 40], meterGain: 80 },
+  light: { ground: [4, 2, 6], jump: [4, 8, 6], damage: 30, stun: 20, groundStun: [10, 6], jumpStun: [14, 10], hitstop: 8, pushback: [35, 28], meterGain: 40 },
+  medium: { ground: [6, 3, 12], jump: [6, 6, 10], damage: 60, stun: 45, groundStun: [17, 12], jumpStun: [18, 14], hitstop: 10, pushback: [50, 42], meterGain: 60 },
+  heavy: { ground: [9, 4, 20], jump: [8, 6, 14], damage: 100, stun: 75, groundStun: [25, 18], jumpStun: [22, 18], hitstop: 12, pushback: [70, 56], meterGain: 80 },
 };
 const BUTTON_STRENGTH: Record<Button, Strength> = { LP: 'light', MP: 'medium', HP: 'heavy', LK: 'light', MK: 'medium', HK: 'heavy' };
 
 interface NormalSpec { hitbox: Box; level: HitLevel; knockdown: boolean; sprite: string }
 const b = (x: number, y: number, w: number, h: number): Box => ({ x, y, w, h });
+/** Each hitbox ends a little short of where the art's fist or foot reaches on its active frame. */
 const NORMALS: Record<Stance, Record<Button, NormalSpec>> = {
   stand: {
-    LP: { hitbox: b(30, 220, 70, 30), level: 'mid', knockdown: false, sprite: 'stand-light-punch' },
-    MP: { hitbox: b(30, 180, 85, 35), level: 'mid', knockdown: false, sprite: 'stand-medium-punch' },
-    HP: { hitbox: b(30, 190, 95, 45), level: 'mid', knockdown: false, sprite: 'stand-heavy-punch' },
-    LK: { hitbox: b(20, 60, 75, 30), level: 'mid', knockdown: false, sprite: 'stand-light-kick' },
-    MK: { hitbox: b(25, 120, 95, 35), level: 'mid', knockdown: false, sprite: 'stand-medium-kick' },
-    HK: { hitbox: b(25, 210, 105, 45), level: 'mid', knockdown: false, sprite: 'stand-heavy-kick' },
+    LP: { hitbox: b(40, 185, 95, 35), level: 'mid', knockdown: false, sprite: 'stand-light-punch' },
+    MP: { hitbox: b(40, 185, 115, 40), level: 'mid', knockdown: false, sprite: 'stand-medium-punch' },
+    HP: { hitbox: b(40, 175, 115, 50), level: 'mid', knockdown: false, sprite: 'stand-heavy-punch' },
+    LK: { hitbox: b(30, 100, 115, 50), level: 'mid', knockdown: false, sprite: 'stand-light-kick' },
+    MK: { hitbox: b(60, 180, 155, 90), level: 'mid', knockdown: false, sprite: 'stand-medium-kick' },
+    HK: { hitbox: b(60, 185, 160, 60), level: 'mid', knockdown: false, sprite: 'stand-heavy-kick' },
   },
   crouch: {
-    LP: { hitbox: b(30, 120, 70, 30), level: 'mid', knockdown: false, sprite: 'crouch-light-punch' },
-    MP: { hitbox: b(30, 110, 85, 35), level: 'mid', knockdown: false, sprite: 'crouch-medium-punch' },
-    HP: { hitbox: b(10, 150, 60, 140), level: 'mid', knockdown: false, sprite: 'crouch-heavy-punch' },
-    LK: { hitbox: b(25, 0, 85, 30), level: 'low', knockdown: false, sprite: 'crouch-light-kick' },
-    MK: { hitbox: b(25, 0, 110, 30), level: 'low', knockdown: false, sprite: 'crouch-medium-kick' },
-    HK: { hitbox: b(25, 0, 120, 35), level: 'low', knockdown: true, sprite: 'crouch-heavy-kick' },
+    LP: { hitbox: b(40, 115, 125, 35), level: 'mid', knockdown: false, sprite: 'crouch-light-punch' },
+    MP: { hitbox: b(40, 110, 135, 40), level: 'mid', knockdown: false, sprite: 'crouch-medium-punch' },
+    HP: { hitbox: b(20, 140, 90, 140), level: 'mid', knockdown: false, sprite: 'crouch-heavy-punch' },
+    LK: { hitbox: b(40, 0, 125, 40), level: 'low', knockdown: false, sprite: 'crouch-light-kick' },
+    MK: { hitbox: b(50, 0, 150, 45), level: 'low', knockdown: false, sprite: 'crouch-medium-kick' },
+    HK: { hitbox: b(50, 0, 160, 45), level: 'low', knockdown: true, sprite: 'crouch-heavy-kick' },
   },
   air: {
-    LP: { hitbox: b(20, 60, 70, 50), level: 'overhead', knockdown: false, sprite: 'jump-punch' },
-    MP: { hitbox: b(20, 60, 70, 50), level: 'overhead', knockdown: false, sprite: 'jump-punch' },
-    HP: { hitbox: b(10, 40, 80, 70), level: 'overhead', knockdown: false, sprite: 'jump-heavy-punch' },
-    LK: { hitbox: b(15, 0, 85, 50), level: 'overhead', knockdown: false, sprite: 'jump-kick' },
-    MK: { hitbox: b(15, 0, 85, 50), level: 'overhead', knockdown: false, sprite: 'jump-kick' },
-    HK: { hitbox: b(10, -10, 100, 60), level: 'overhead', knockdown: false, sprite: 'jump-heavy-kick' },
+    LP: { hitbox: b(40, 120, 140, 55), level: 'overhead', knockdown: false, sprite: 'jump-punch' },
+    MP: { hitbox: b(40, 120, 140, 55), level: 'overhead', knockdown: false, sprite: 'jump-punch' },
+    HP: { hitbox: b(30, 60, 110, 70), level: 'overhead', knockdown: false, sprite: 'jump-heavy-punch' },
+    LK: { hitbox: b(30, 40, 135, 65), level: 'overhead', knockdown: false, sprite: 'jump-kick' },
+    MK: { hitbox: b(30, 40, 135, 65), level: 'overhead', knockdown: false, sprite: 'jump-kick' },
+    HK: { hitbox: b(40, 40, 140, 140), level: 'overhead', knockdown: false, sprite: 'jump-heavy-kick' },
   },
 };
 

@@ -2,8 +2,12 @@ import { BUTTON_BUFFER_TICKS } from '../engine/constants';
 import type { Facing } from '../engine/types';
 import { INPUT_BUTTONS, isDown, NEUTRAL, type Button, type Dir, type InputState, type RawInput } from './types';
 
-/** Presses that started a move stay available this many ticks for a chord partner. */
-export const CHORD_TICKS = 2;
+/**
+ * Two buttons pressed this many ticks apart or less count as "together" (throw, Easy super), and a
+ * press that started a move stays available this long for its chord partner. 3 ticks is 50 ms:
+ * enough slack for two keys pressed at once by hand.
+ */
+export const CHORD_TICKS = 3;
 
 /** Facing-relative directions plus the button press to act on this tick. */
 export interface Command { forward: boolean; back: boolean; up: boolean; down: boolean; press: Button | null }

@@ -11,7 +11,7 @@ export const mohawkManArt: ArtTable = {
     'stand-light-punch': [f('stand-light-punch', 2, 3), f('stand-light-punch', 4), f('stand-light-punch', 4, 3)],
     'stand-medium-punch': [f('stand-medium-punch', 1, 2), f('stand-medium-punch', 3), f('stand-medium-punch', 3, 2)],
     'stand-heavy-punch': [f('stand-heavy-punch', 1, 2), f('stand-heavy-punch', 3), f('stand-heavy-punch', 3, 3, 1)],
-    'stand-light-kick': [f('stand-light-kick', 1, 2), f('stand-light-kick', 3, 4), f('stand-light-kick', 3, 2)],
+    'stand-light-kick': [f('stand-light-kick', 1, 2), f('stand-light-kick', 3), f('stand-light-kick', 4, 2)],
     'stand-medium-kick': [f('stand-medium-kick', 1, 2), f('stand-medium-kick', 3), f('stand-medium-kick', 3, 2)],
     'stand-heavy-kick': [f('stand-heavy-kick', 1, 2), f('stand-heavy-kick', 3), f('stand-heavy-kick', 3, 2, 1)],
     'crouch-light-punch': [f('crouch-light-punch', 1, 2), f('crouch-light-punch', 3), f('crouch-light-punch', 3, 2)],

@@ -15,8 +15,10 @@ test('placeholder: idle is a body rect plus a head circle', () => {
 });
 test('placeholder: an active attack shows a mirrored limb', () => {
   const { fs, defs } = fightPair(); setAttack(fs[1], 'stand-lp', 4);
+  const hb = defs[1].moves['stand-lp']!.frames[1]!.hitbox!;
   const limb = placeholderShapes(fs[1], defs[1]).filter((x) => x.color === defs[1].colors.secondary && x.kind === 'rect');
-  expect(limb).toContainEqual(expect.objectContaining({ x: 1110 - 100, w: 70 }));
+  // P2 faces left, so the limb reaches toward smaller x.
+  expect(limb).toContainEqual(expect.objectContaining({ x: 1110 - (hb.x + hb.w), w: hb.w }));
 });
 test('placeholder: the uppercut limb does not steal the head', () => {
   const { fs, defs } = fightPair(); setAttack(fs[0], 'crouch-hp', 9);

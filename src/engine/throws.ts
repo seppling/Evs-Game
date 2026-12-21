@@ -1,4 +1,4 @@
-import { clearPresses } from '../input/commands';
+import { CHORD_TICKS, clearPresses } from '../input/commands';
 import { PUSHBACK_TICKS, SUB, THROW } from './constants';
 import { applyContact } from './combat';
 import { currentFrame, setAction } from './fighter';
@@ -35,7 +35,7 @@ function escapePressed(d: FighterState): boolean {
   const ps = d.input.presses;
   if (ps.some((p) => p.button === 'THROW')) return true;
   const lp = ps.find((p) => p.button === 'LP'), lk = ps.find((p) => p.button === 'LK');
-  return !!lp && !!lk && Math.abs(lp.age - lk.age) <= 2;
+  return !!lp && !!lk && Math.abs(lp.age - lk.age) <= CHORD_TICKS;
 }
 
 /** Grabs (including simultaneous-throw breaks), throw escapes, and throws landing. */
