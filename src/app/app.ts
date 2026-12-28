@@ -6,6 +6,7 @@ import { getFighter } from '../fighters/index';
 import { DeviceManager, type GamepadLike } from '../input/devices';
 import { Renderer } from '../render/renderer';
 import { FighterArt } from '../render/sprites';
+import { Stage } from '../render/stage';
 import { advanceClock } from './clock';
 import type { Setup } from './setup';
 import { specialEdges } from './title';
@@ -45,6 +46,7 @@ export class App {
         this.artLoaded[i] = art !== null;
       });
     });
+    if (setup.stage) void Stage.load(setup.stage).then((stage) => this.renderer.setStage(stage));
     const resize = () => this.renderer.resize(win.innerWidth, win.innerHeight, win.devicePixelRatio || 1);
     resize();
     win.addEventListener('resize', resize);

@@ -8,6 +8,7 @@ import { ComboDisplay, drawHud, HealthTrail } from './hud';
 import { hitShake, ScreenShake } from './impact';
 import { placeholderShapes, type Shape } from './placeholder';
 import type { FighterArt } from './sprites';
+import type { Stage } from './stage';
 import { computeViewport, FLOOR_Y, type Viewport } from './viewport';
 
 const FLOOR_LINE_SPACING = 120;
@@ -23,6 +24,8 @@ export class Renderer {
   private lastTick = -1;
   /** Sprites for each player's fighter; null draws the placeholder figure. */
   private art: [FighterArt | null, FighterArt | null] = [null, null];
+  /** The stage's art; null draws a plain backdrop. */
+  private stage: Stage | null = null;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext('2d');
@@ -39,6 +42,7 @@ export class Renderer {
   }
 
   setArt(player: PlayerIndex, art: FighterArt | null): void { this.art[player] = art; }
+  setStage(stage: Stage | null): void { this.stage = stage; }
 
   addEvents(events: GameEvent[]): void {
     this.effects.add(events);
@@ -79,7 +83,8 @@ export class Renderer {
     const jolt = this.shake.offset(s.tick);
     ctx.save();
     ctx.translate(jolt.x, jolt.y);
-    this.drawStage(ctx, camX);
+    if (this.stage) this.stage.draw(ctx, camX, s.tick);
+    else this.drawPlainStage(ctx, camX);
     if (s.freeze) {
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.fillRect(0, 0, CAMERA_WIDTH, CAMERA_HEIGHT);
@@ -114,7 +119,7 @@ export class Renderer {
     if (opts.debug) this.drawDebug(ctx, s, defs, camX, opts.tickRate);
   }
 
-  private drawStage(ctx: CanvasRenderingContext2D, camX: number): void {
+  private drawPlainStage(ctx: CanvasRenderingContext2D, camX: number): void {
     const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
     sky.addColorStop(0, '#1b2a49');
     sky.addColorStop(1, '#4a6fa5');

@@ -1,6 +1,6 @@
 # Evs-Game
 
-An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Fighters are designed by our head character designer. Four are playable now: Mohawk Man, Legament and Blackblood with their finished art, and Spin Kicker as a placeholder figure while her art is being made. A match starts as Mohawk Man against Legament.
+An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Fighters are designed by our head character designer. Four are playable now: Mohawk Man, Legament and Blackblood with their finished art, and Spin Kicker as a placeholder figure while her art is being made. A match starts as Mohawk Man against Legament on the first stage, Diner Street: a neon street at night with a passing train, traffic, and people eating in the diner.
 
 ## How to play
 
@@ -71,6 +71,7 @@ npm run e2e         # browser smoke test (Playwright)
 
 **Quick-setup URL parameters** (handy for testing): `?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3`
 - `p1`, `p2`: `mohawk-man`, `legament`, `blackblood` or `spin-kicker` (default: Mohawk Man against Legament)
+- `stage`: `diner-street` (default) or `none` for a plain backdrop
 - `time`: round timer in seconds, 1–99, or `none`
 - `rounds`: round wins needed, 1–3
 - `easy`: `1`, `2` or `12` turns on Easy mode for those players

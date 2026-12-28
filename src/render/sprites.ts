@@ -14,7 +14,7 @@ export interface Pose { sprite: Sprite; frame: string }
 /** The frame every fighter's art is measured against: standing, at full height. */
 const SIZE_FRAME = 'idle_01';
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);

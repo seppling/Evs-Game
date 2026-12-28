@@ -36,11 +36,13 @@ test('REVIEW FOCUS: a long sleep never runs a burst of ticks', () => {
   expect(advanceClock(0, -5)).toEqual({ ticks: 0, accMs: 0 });
 });
 test('parseSetup: defaults, valid values, and bad values fall back', () => {
-  expect(parseSetup('')).toEqual({ p1: 'mohawk-man', p2: 'legament', config: { roundsToWin: 2, roundSeconds: 99, easy: [false, false], easyDamage: true } });
-  expect(parseSetup('?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3')).toEqual({ p1: 'spin-kicker', p2: 'mohawk-man', config: { roundsToWin: 3, roundSeconds: 30, easy: [false, false], easyDamage: true } });
+  expect(parseSetup('')).toEqual({ p1: 'mohawk-man', p2: 'legament', stage: 'diner-street', config: { roundsToWin: 2, roundSeconds: 99, easy: [false, false], easyDamage: true } });
+  expect(parseSetup('?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3')).toEqual({ p1: 'spin-kicker', p2: 'mohawk-man', stage: 'diner-street', config: { roundsToWin: 3, roundSeconds: 30, easy: [false, false], easyDamage: true } });
   expect(parseSetup('?time=none').config.roundSeconds).toBeNull();
   expect(parseSetup('?p1=nobody&time=abc&rounds=9')).toEqual(parseSetup(''));
   expect(parseSetup('?time=0').config.roundSeconds).toBe(99);
+  expect(parseSetup('?stage=none').stage).toBeNull();
+  expect(parseSetup('?stage=nowhere').stage).toBe('diner-street');
   expect(parseSetup('?time=12.5&rounds=1.5')).toEqual(parseSetup(''));
 });
 
