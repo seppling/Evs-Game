@@ -145,7 +145,14 @@ export class Renderer {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(p.facing, 1);
-    if (def.visual === 'karate-wave') {
+    const art = this.art[p.owner];
+    const sprite = art?.effectFor(def.visual, p.ticksLeft);
+    if (art && sprite) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.scale(art.unitsPerPixel, art.unitsPerPixel);
+      ctx.drawImage(sprite.image, -sprite.anchorX, -sprite.anchorY);
+    } else if (def.visual === 'karate-wave') {
       ctx.beginPath();
       ctx.arc(-r * 0.4, 0, r, -Math.PI / 2.2, Math.PI / 2.2);
       ctx.arc(-r * 0.9, 0, r * 0.85, Math.PI / 2.2, -Math.PI / 2.2, true);

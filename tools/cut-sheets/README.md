@@ -103,3 +103,19 @@ Cut from 6 panel sheets on 2026-12-21 into `public/assets/fighters/legament/`: 8
 | Elemental specials | `fire-chop_01`–`03`, `water-wave_01`–`03`, `bolt-strike_01`–`03`, `vine-grasp_01`–`03` (the effects are part of the frames) |
 
 **Not drawn yet** (stand-ins are listed in `src/render/art/legament.ts`): dizzy, lose, jumping heavy punch, crouching block and block hit, the super (Elemental Storm plays the four element frames), and a portrait. His normals use hitboxes measured from this art (`normalHitboxes` in `src/fighters/legament.ts`), because his arms and legs reach less far than the shared template's.
+
+## Row sheets (`cut_rows.py`)
+
+For one large flat-magenta image with many labelled rows, every figure standing clear of its neighbours on its own flat black floor shadow:
+
+```bash
+python3 tools/cut-sheets/cut_rows.py tools/cut-sheets/blackblood.json --preview /tmp/preview
+```
+
+It removes the floor shadow under standing figures (the game draws its own), gives loose drips to the nearest figure, and anchors on the middle of the planted feet, or of the trousers in the air. The layout file's `note` explains its settings.
+
+## Blackblood
+
+Cut from the full sheet of `ooze_fighter_high_res_sections.zip` on 2026-12-28 into `public/assets/fighters/blackblood/`: 91 frames. The sheet draws him at different sizes from row to row (`sizeFix`, ×0.86 to ×1.21), measured by template-matching his head and front foot against `idle_01`.
+
+**Not drawn yet** (stand-ins are in `src/render/art/blackblood.ts`): standing kicks (his jumping kicks, which stand on one foot, play instead), standing medium punch (the ooze hook of his uppercut), light and medium crouching kicks (the low leg of his sweep), crouching heavy punch (his uppercut), crouching block and hit, dizzy, lose, and a portrait.

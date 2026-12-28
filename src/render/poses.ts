@@ -11,6 +11,8 @@ export interface ArtTable {
   moves: Readonly<Record<string, readonly (readonly string[])[]>>;
   /** Art that isn't drawn yet, shown as a pose that is. */
   standIns: Readonly<Record<string, string>>;
+  /** The walk loop, going forward, for art with more (or fewer) than the usual four frames. */
+  walk?: readonly string[];
 }
 
 export const EMPTY_ART_TABLE: ArtTable = { moves: {}, standIns: {} };
@@ -28,7 +30,6 @@ const hold = (frames: readonly string[], t: number, each: number): string => fra
 
 const IDLE = seq('idle', 1, 2, 3, 2);
 const WALK = seq('walk', 1, 2, 3, 4);
-const WALK_BACK = seq('walk', 4, 3, 2, 1);
 const INTRO = seq('intro', 1, 2, 3, 4);
 const FLIP = seq('jump-flip', 1, 2);
 const DIZZY = seq('dizzy', 1, 2, 3, 2);
@@ -65,8 +66,8 @@ export function poseFrame(f: FighterState, def: FighterDef, table: ArtTable): st
   switch (f.action) {
     case 'intro': return hold(INTRO, t, ROUND_INTRO_TICKS / INTRO.length);
     case 'idle': return loop(IDLE, t, 10);
-    case 'walkForward': return loop(WALK, t, 8);
-    case 'walkBack': return loop(WALK_BACK, t, 8);
+    case 'walkForward': return loop(table.walk ?? WALK, t, 8);
+    case 'walkBack': return loop([...(table.walk ?? WALK)].reverse(), t, 8);
     case 'crouch': return t < 4 ? 'crouch_01' : 'crouch_02';
     case 'prejump': case 'landing': return 'crouch_01';
     case 'air': return airFrame(f);

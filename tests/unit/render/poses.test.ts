@@ -4,6 +4,7 @@ import type { Action, FighterDef, FighterState } from '../../../src/engine/types
 import { getFighter } from '../../../src/fighters/index';
 import { artTable } from '../../../src/render/art/index';
 import { EMPTY_ART_TABLE, poseFrame, resolveFrame, type ArtTable } from '../../../src/render/poses';
+import blackbloodManifest from '../../../public/assets/fighters/blackblood/frames.json';
 import legamentManifest from '../../../public/assets/fighters/legament/frames.json';
 import mohawkManifest from '../../../public/assets/fighters/mohawk-man/frames.json';
 import { setAttack } from '../helpers';
@@ -15,6 +16,7 @@ const MM_ART = artTable('mohawk-man');
 const WITH_ART: { def: FighterDef; table: ArtTable; frames: Set<string> }[] = [
   { def: MM, table: MM_ART, frames: new Set(Object.keys(mohawkManifest.frames)) },
   { def: getFighter('legament')!, table: artTable('legament'), frames: new Set(Object.keys(legamentManifest.frames)) },
+  { def: getFighter('blackblood')!, table: artTable('blackblood'), frames: new Set(Object.keys(blackbloodManifest.frames)) },
 ];
 /** Drawn as itself or through a stand-in, never by the generic first-frame fallback (which would hide a typo). */
 const drawable = (frames: Set<string>, table: ArtTable, n: string) => frames.has(n) || frames.has(table.standIns[n] ?? '');
@@ -77,6 +79,13 @@ test('without an art table a move shows its own frame sprites', () => {
   const f = fighter({});
   setAttack(f, 'stand-hk', 0);
   expect(poseFrame(f, MM, EMPTY_ART_TABLE)).toBe('stand-heavy-kick_01');
+});
+
+test('a walk loop from the art table plays all its frames, and backwards when walking back', () => {
+  const def = getFighter('blackblood')!, table = artTable('blackblood');
+  const walk = (action: Action) => [0, 8, 16, 24, 32, 40, 48].map((t) => poseFrame(fighter({ action, actionTick: t }, def), def, table));
+  expect(walk('walkForward')).toEqual(['walk_01', 'walk_02', 'walk_03', 'walk_04', 'walk_05', 'walk_06', 'walk_01']);
+  expect(walk('walkBack')).toEqual(['walk_06', 'walk_05', 'walk_04', 'walk_03', 'walk_02', 'walk_01', 'walk_06']);
 });
 
 test('looping and timed poses', () => {

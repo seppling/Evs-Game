@@ -40,6 +40,14 @@ export class FighterArt {
     return frame && sprite ? { sprite, frame } : null;
   }
 
+  /** The art for a projectile this fighter threw (`<visual>-fx_01`, `_02`, … looped), or null to draw the stand-in shape. */
+  effectFor(visual: string, t: number): Sprite | null {
+    const name = (n: number) => `${visual}-fx_${String(n).padStart(2, '0')}`;
+    let count = 0;
+    while (this.sprites.has(name(count + 1))) count++;
+    return count === 0 ? null : this.sprites.get(name(1 + (Math.floor(t / 5) % count)))!;
+  }
+
   /**
    * Loads assets/fighters/<id>/ (relative to the page). Resolves to null when the fighter has no art yet
    * or anything fails to load, so the game keeps its placeholder figure.

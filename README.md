@@ -1,6 +1,6 @@
 # Evs-Game
 
-An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Fighters are designed by our head character designer. Three are playable now: Mohawk Man and Legament with their finished art, and Spin Kicker as a placeholder figure while her art is being made. A match starts as Mohawk Man against Legament.
+An original 2D fighting game for friends and family, in the spirit of early-90s arcade fighters. It runs in a web browser: open the link, plug in two controllers, and fight. Fighters are designed by our head character designer. Four are playable now: Mohawk Man, Legament and Blackblood with their finished art, and Spin Kicker as a placeholder figure while her art is being made. A match starts as Mohawk Man against Legament.
 
 ## How to play
 
@@ -40,6 +40,10 @@ Inputs are written for a fighter facing right (↓↘→ = quarter-circle forwar
 | | Bolt Strike (slow to charge, lightning across most of the screen) | | |
 | | Vine Grasp (vines along the ground hold them in place) | | |
 | | **Super:** Elemental Storm (all four at once) | ↓↘→↓↘→ + P | Special + Heavy |
+| Blackblood | Ooze Shot (slow, heavy fireball, one at a time) | ↓↘→ + P | Special |
+| | Ooze Slam (hops forward, overhead: block standing) | ↓↙← + P | Special + → |
+| | Ooze Uppercut (anti-air, invincible start, knocks down) | →↓↘ + P | Special + ↓ |
+| | **Super:** Ooze Eruption (short reach, hits on both sides) | ↓↘→↓↘→ + P | Special + Heavy |
 | Spin Kicker | Tornado Kick (several hits) | ↓↘→ + K | Special |
 | | Cartwheel (passes through fireballs) | ↓↙← + K | Special + → |
 | | Handspring Heel (overhead: block standing) | →↓↘ + K | Special + ↓ |
@@ -66,7 +70,7 @@ npm run e2e         # browser smoke test (Playwright)
 ```
 
 **Quick-setup URL parameters** (handy for testing): `?p1=spin-kicker&p2=mohawk-man&time=30&rounds=3`
-- `p1`, `p2`: `mohawk-man`, `legament` or `spin-kicker` (default: Mohawk Man against Legament)
+- `p1`, `p2`: `mohawk-man`, `legament`, `blackblood` or `spin-kicker` (default: Mohawk Man against Legament)
 - `time`: round timer in seconds, 1–99, or `none`
 - `rounds`: round wins needed, 1–3
 - `easy`: `1`, `2` or `12` turns on Easy mode for those players
@@ -83,4 +87,4 @@ Every push to `main` runs the tests and deploys to GitHub Pages. The repository'
 - [Art guide (for the humans)](docs/art-brief.md)
 - [Image-model brief (upload this to the image model)](docs/image-model-brief.md)
 - [Milestone 1 plan](docs/superpowers/plans/2026-11-06-m1-playable-skeleton.md)
-- [Sprite sheet cutters, and which Mohawk Man and Legament frames exist](tools/cut-sheets/README.md)
+- [Sprite sheet cutters, and which frames each fighter has](tools/cut-sheets/README.md)
