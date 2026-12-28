@@ -43,7 +43,7 @@ SKY = (355, 31, 694, 130)                                  # where sky shows bet
 RAIL_TOP = [(355, 135.5), (430, 126), (500, 117.5), (560, 109.5), (600, 103.5), (650, 95), (694, 87)]
 WINDOWS = [(77, 149, 116, 180), (142, 153, 175, 181), (191, 156, 221.5, 181)]    # lower panes
 PATRON_X = [34.4, 156.9, 279.4, 401.9, 523.8, 646.3, 768.8, 891.3, 1013.8, 1135.6, 1258, 1381]
-PATRON_Y = (353.5, 403.5)
+PATRON_Y = (354.5, 402)
 PATRON_START = [2, 42, 22]                                 # which part of a frame each window shows
 SIGNS = [[(121, 61), (237, 81), (240, 112), (236, 116), (121, 99)],
          [(262, 104), (268, 95), (282, 93), (296, 99), (301, 112), (298, 124), (284, 128), (266, 122)],
@@ -188,13 +188,20 @@ def main():
     save(cars, 'cars.webp')
 
     cell = tuple(max(scale_of(w)[i] for w in WINDOWS) for i in (0, 1))
-    patrons, windows = Image.new('RGB', (cell[0] * 12, cell[1] * len(WINDOWS))), []
+    patrons, windows = Image.new('RGBA', (cell[0] * 12, cell[1] * len(WINDOWS))), []
     for row, (win, start) in enumerate(zip(WINDOWS, PATRON_START)):
         size, pane = scale_of(win), PATRON_Y[1] - PATRON_Y[0]
         width = min(100 - start, pane * (win[2] - win[0]) / (win[3] - win[1]))
+        # Soft edges, and a little yellower, so the panes sit in the painted windows.
+        inner = Image.new('L', size, 0)
+        ImageDraw.Draw(inner).rectangle([4, 4, size[0] - 5, size[1] - 4], fill=255)
+        edge = inner.filter(ImageFilter.GaussianBlur(2))
         for k, x in enumerate(PATRON_X):
             box = (x + start, PATRON_Y[0], x + start + width, PATRON_Y[1])
-            patrons.paste(src.resize(size, Image.LANCZOS, box=box), (k * cell[0], row * cell[1]))
+            pane_img = np.asarray(src.resize(size, Image.LANCZOS, box=box)) * [1.0, 1.14, 0.9]
+            pane_img = Image.fromarray(pane_img.clip(0, 255).round().astype(np.uint8))
+            pane_img.putalpha(edge)
+            patrons.paste(pane_img, (k * cell[0], row * cell[1]))
         windows.append(dict(at=to_stage(win[0], win[1]), size=size))
     save(patrons, 'patrons.webp')
 
