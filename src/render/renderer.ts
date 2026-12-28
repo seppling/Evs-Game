@@ -5,6 +5,7 @@ import { cameraX } from '../engine/space';
 import type { Box, Defs, FighterDef, FighterState, GameEvent, MatchState, PlayerIndex, ProjectileState } from '../engine/types';
 import { Effects } from './effects';
 import { ComboDisplay, drawHud, HealthTrail } from './hud';
+import { hitShake, ScreenShake } from './impact';
 import { placeholderShapes, type Shape } from './placeholder';
 import type { FighterArt } from './sprites';
 import { computeViewport, FLOOR_Y, type Viewport } from './viewport';
@@ -15,6 +16,7 @@ export class Renderer {
   private readonly ctx: CanvasRenderingContext2D;
   private vp: Viewport = computeViewport(CAMERA_WIDTH, CAMERA_HEIGHT, 1);
   private readonly effects = new Effects();
+  private readonly shake = new ScreenShake();
   private trails: [HealthTrail, HealthTrail] | null = null;
   /** combos[i] = the combo player i is landing (read from the other fighter). */
   private combos: [ComboDisplay, ComboDisplay] = [new ComboDisplay(), new ComboDisplay()];
@@ -38,8 +40,14 @@ export class Renderer {
 
   setArt(player: PlayerIndex, art: FighterArt | null): void { this.art[player] = art; }
 
-  addEvents(events: GameEvent[]): void { this.effects.add(events); }
-  tickEffects(): void { this.effects.tick(); }
+  addEvents(events: GameEvent[]): void {
+    this.effects.add(events);
+    this.shake.add(events);
+  }
+  tickEffects(): void {
+    this.effects.tick();
+    this.shake.tick();
+  }
 
   /** Draws in logical 1280×720 units. */
   private begin(): CanvasRenderingContext2D {
@@ -54,6 +62,7 @@ export class Renderer {
       this.trails = [new HealthTrail(s.fighters[0].health), new HealthTrail(s.fighters[1].health)];
       this.combos = [new ComboDisplay(), new ComboDisplay()];
       this.effects.clear();
+      this.shake.clear();
       this.lastTick = s.tick;
     }
     const steps = Math.min(4, Math.max(0, s.tick - this.lastTick));
@@ -66,6 +75,10 @@ export class Renderer {
     this.lastTick = s.tick;
 
     const camX = cameraX(s.fighters);
+    // Everything in the world (not the HUD) moves with the screen shake.
+    const jolt = this.shake.offset(s.tick);
+    ctx.save();
+    ctx.translate(jolt.x, jolt.y);
     this.drawStage(ctx, camX);
     if (s.freeze) {
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
@@ -82,6 +95,7 @@ export class Renderer {
       if (f.action === 'dizzy' && !drawn[i]?.startsWith('dizzy')) this.drawDizzyStars(ctx, f, defs[i as 0 | 1], camX, s.tick);
     });
     this.effects.draw(ctx, camX);
+    ctx.restore();
     drawHud(ctx, s, defs, [this.trails[0].value, this.trails[1].value], [this.combos[0].shown, this.combos[1].shown]);
     if (s.freeze) {
       ctx.save();
@@ -104,10 +118,12 @@ export class Renderer {
     const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
     sky.addColorStop(0, '#1b2a49');
     sky.addColorStop(1, '#4a6fa5');
+    // A margin past the screen edges, so a screen shake never shows a gap.
+    const m = 20;
     ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, CAMERA_WIDTH, FLOOR_Y);
+    ctx.fillRect(-m, -m, CAMERA_WIDTH + 2 * m, FLOOR_Y + m);
     ctx.fillStyle = '#3b3b4f';
-    ctx.fillRect(0, FLOOR_Y, CAMERA_WIDTH, CAMERA_HEIGHT - FLOOR_Y);
+    ctx.fillRect(-m, FLOOR_Y, CAMERA_WIDTH + 2 * m, CAMERA_HEIGHT - FLOOR_Y + m);
     ctx.strokeStyle = '#4c4c66';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -187,7 +203,7 @@ export class Renderer {
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.translate(f.x / SUB - camX, FLOOR_Y - f.y / SUB);
+      ctx.translate(f.x / SUB - camX + hitShake(f), FLOOR_Y - f.y / SUB);
       ctx.scale(f.facing * k, k);
       ctx.drawImage(sprite.image, -sprite.anchorX, -sprite.anchorY);
       ctx.restore();
@@ -272,8 +288,26 @@ export class Renderer {
     ctx.font = '26px system-ui, sans-serif';
     ctx.fillText('Special button (LB / Y / Numpad 7): toggle Easy mode', 640, 425);
     ctx.fillText('Then press Start again (or Enter, or click) to fight!', 640, 465);
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillText('M turns sound on or off', 640, 660);
     const label = (i: 0 | 1) => `P${i + 1}: ${joined[i]}${easy[i] ? ' · EASY' : ''}`;
     ctx.fillText(`${label(0)}     ${label(1)}`, 640, 530);
+  }
+
+  /** A small message at the bottom of the screen (e.g. SOUND OFF). */
+  drawToast(text: string): void {
+    const ctx = this.begin();
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#000';
+    ctx.fillStyle = '#fff';
+    ctx.strokeText(text, CAMERA_WIDTH / 2, 660);
+    ctx.fillText(text, CAMERA_WIDTH / 2, 660);
+    ctx.restore();
   }
 
   /** A dark band with centered lines, drawn over whatever is on screen. */

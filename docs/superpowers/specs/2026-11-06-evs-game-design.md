@@ -394,7 +394,7 @@ interface MoveFrame {
 
 - Sound effects are **synthesized with Web Audio** (no files): light, medium and heavy hits, block, whoosh, throw, landing, KO, the super flash, menu moves and confirm.
 - Played from engine events.
-- Volume in Options.
+- Volume in Options. For now, **M** mutes and unmutes (remembered between visits).
 - No music for now.
 
 ---

@@ -9,7 +9,7 @@ An original 2D fighting game for friends and family, in the spirit of early-90s 
 3. Press **Start** again (or **Enter**, or click) to fight.
 4. After a match, press **Start** for a rematch.
 
-**Keys:** **F1** shows hitboxes and frame info. **F** toggles fullscreen (between rounds). The game pauses if the tab is hidden or a controller is unplugged; press Start to carry on.
+**Keys:** **F1** shows hitboxes and frame info. **F** toggles fullscreen (between rounds). **M** turns sound on or off (sound starts after the first key press or click, because browsers require one). The game pauses if the tab is hidden or a controller is unplugged; press Start to carry on.
 
 ### Controls
 

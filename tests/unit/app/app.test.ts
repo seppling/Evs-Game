@@ -11,6 +11,26 @@ test('advanceClock: one tick per 16.7 ms, remainder carried', () => {
 test('advanceClock: at most 4 ticks per frame, leftover under one tick', () => {
   const r = advanceClock(0, 100); expect(r.ticks).toBe(4); expect(r.accMs).toBeLessThan(TICK_MS);
 });
+test('advanceClock: a 60 Hz screen gets exactly one tick every frame, even when frame times wobble', () => {
+  for (const [hz, wobble] of [[60, 0.05], [60, 0.6], [59.94, 0.6]] as const) {
+    let acc = 0, prev = 0, seed = 7;
+    const counts = [0, 0, 0];
+    for (let i = 1; i <= 3000; i++) {
+      seed = (seed * 16807) % 2147483647;
+      const now = (i * 1000) / hz + ((seed / 2147483647) - 0.5) * 2 * wobble;
+      const r = advanceClock(acc, now - prev);
+      acc = r.accMs; prev = now; counts[r.ticks]!++;
+    }
+    expect(counts, `${hz} Hz ±${wobble} ms`).toEqual([0, 3000, 0]);
+  }
+});
+test('advanceClock: a 120 Hz screen alternates 0 and 1 ticks; a dropped frame catches up', () => {
+  let acc = 0;
+  const ticks = [];
+  for (let i = 0; i < 6; i++) { const r = advanceClock(acc, 1000 / 120); acc = r.accMs; ticks.push(r.ticks); }
+  expect(ticks).toEqual([0, 1, 0, 1, 0, 1]);
+  expect(advanceClock(0, 33.6).ticks).toBe(2);
+});
 test('REVIEW FOCUS: a long sleep never runs a burst of ticks', () => {
   expect(advanceClock(0, 60000).ticks).toBe(4);
   expect(advanceClock(0, -5)).toEqual({ ticks: 0, accMs: 0 });

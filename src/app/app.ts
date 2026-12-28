@@ -1,6 +1,7 @@
 import { createMatch } from '../engine/match';
 import { step } from '../engine/step';
 import type { Defs, MatchState, PlayerIndex } from '../engine/types';
+import { Sfx } from '../audio/sfx';
 import { getFighter } from '../fighters/index';
 import { DeviceManager, type GamepadLike } from '../input/devices';
 import { Renderer } from '../render/renderer';
@@ -25,6 +26,9 @@ export class App {
   private tickTimes: number[] = [];
   private easy: [boolean, boolean];
   private prevButtons: [number, number] = [0, 0];
+  private readonly sfx: Sfx;
+  /** A short message such as SOUND OFF, and when to stop showing it. */
+  private toast: { text: string; until: number } | null = null;
   /** Which players' fighters are drawn with sprite art (read by the end-to-end tests). */
   readonly artLoaded: [boolean, boolean] = [false, false];
 
@@ -33,6 +37,7 @@ export class App {
     this.easy = [...setup.config.easy] as [boolean, boolean];
     this.devices = new DeviceManager(win, () => this.readPads());
     this.renderer = new Renderer(canvas);
+    this.sfx = new Sfx(win);
     // Fighters show their placeholder figure until (or unless) their art loads.
     this.defs.forEach((def, i) => {
       void FighterArt.load(def).then((art) => {
@@ -43,7 +48,10 @@ export class App {
     const resize = () => this.renderer.resize(win.innerWidth, win.innerHeight, win.devicePixelRatio || 1);
     resize();
     win.addEventListener('resize', resize);
-    canvas.addEventListener('click', () => { if (this.mode === 'title') this.start(); });
+    canvas.addEventListener('click', () => {
+      this.sfx.unlock();
+      if (this.mode === 'title') this.start();
+    });
     win.addEventListener('keydown', (e) => this.onKey(e));
     win.document.addEventListener('visibilitychange', () => {
       if (win.document.visibilityState === 'hidden' && this.mode === 'match') this.pause(['Paused', 'Press Start to resume']);
@@ -60,7 +68,9 @@ export class App {
 
   private onKey(e: KeyboardEvent): void {
     if (e.repeat) return;
+    this.sfx.unlock();
     if (e.code === 'F1') this.debug = !this.debug;
+    if (e.code === 'KeyM') this.toast = { text: this.sfx.toggleMute() ? 'SOUND OFF (M)' : 'SOUND ON (M)', until: this.win.performance.now() + 1500 };
     // Fullscreen only outside live fighting, so a stray F press can't interrupt a round.
     const fighting = this.mode === 'match' && this.state !== null && this.state.phase !== 'matchEnd';
     if (e.code === 'KeyF' && !fighting) {
@@ -104,7 +114,11 @@ export class App {
       specialEdges(this.prevButtons, poll.inputs).forEach((edge, i) => { if (edge) this.easy[i] = !this.easy[i]; });
       this.prevButtons = [poll.inputs[0].buttons, poll.inputs[1].buttons];
       if (go) this.start();
-      else return this.renderer.drawTitle(this.joinedLabels(), this.easy);
+      else {
+        this.renderer.drawTitle(this.joinedLabels(), this.easy);
+        if (this.toast && now < this.toast.until) this.renderer.drawToast(this.toast.text);
+        return;
+      }
     }
 
     if (this.mode === 'match' && poll.disconnected.length > 0) {
@@ -132,9 +146,11 @@ export class App {
       this.state = r.state;
       this.renderer.addEvents(r.events);
       this.renderer.tickEffects();
+      this.sfx.play(r.events);
       this.tickTimes.push(now);
     }
     this.renderer.drawMatch(this.state!, this.defs, { debug: this.debug, tickRate: this.tickRate(now) });
     if (this.state!.phase === 'matchEnd' && this.state!.phaseTick > 60) this.renderer.drawOverlay(['Press Start for a rematch']);
+    if (this.toast && now < this.toast.until) this.renderer.drawToast(this.toast.text);
   }
 }
